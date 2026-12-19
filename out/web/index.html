@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redmond school distance shifts</title>
+<meta name="claude:search" content="A shift map of the Redmond area showing how draft school-boundary scenarios A, B and C change the walk from each neighborhood to its assigned elementary or middle school. Blue arrows lean left where the walk gets shorter, yellow arrows lean right where it gets longer, and red arrows mark homes pushed past the district walk limit, like an election swing map. Zoom in to see individual parcels and streets, or look up an address to see its walking routes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:light;
+--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#14110f,#efebe6);--mute:light-dark(#5f5a54,#a8a199);
+--rule:light-dark(#cfcac3,#3a3530);--map:light-dark(#f7f5f1,#1b1816);--water:light-dark(#cfe0ec,#1d2e3b);--road:light-dark(#ffffff,#3a352f);--roadcase:light-dark(#d9d3cb,#2b2723);--major:light-dark(#fdf3dc,#4d463e);--path:light-dark(#b9b2a8,#57514a);
+--parcel:light-dark(#ece8e1,#26221f);--pline:light-dark(#d2ccc3,#38332e);--outline:light-dark(#8d877f,#6c665f);
+--blue:light-dark(#257de0,#338ced);--red:light-dark(#ec4647,#eb6263);--yellow:light-dark(#e3a000,#f2b600);--gray:light-dark(#aaa39a,#5d5751);--chip:light-dark(#14110f,#efebe6);--chipink:light-dark(#ffffff,#14110f)}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header,.wrap,footer{max-width:1400px;margin:0 auto;padding:0 16px}
+header{padding-top:28px}
+h1{font-size:clamp(30px,4.2vw,48px);line-height:1.05;font-weight:700;margin:0 0 12px;max-width:24ch}
+.lede{font-size:18px;max-width:70ch;margin:0 0 16px}
+.note{color:var(--mute);font-size:14px}
+.ctx{max-width:70ch;margin:0 0 20px;padding:14px 16px;background:var(--panel);border:1px solid var(--rule);font-size:15.5px;line-height:1.5}
+.ctx h2{font-size:16px;margin:0 0 6px}.ctx .stale{border-left:3px solid var(--yellow);padding-left:10px}.ctx p{margin:0 0 8px}.ctx p:last-child{margin:0}.ctx a{color:inherit}
+.up{color:var(--yellow);font-weight:700}.dn{color:var(--blue);font-weight:700}.yl{color:var(--red);font-weight:700}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin:0 0 12px}
+.ctl .lb{font-size:14px;color:var(--mute);margin-right:8px}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;vertical-align:middle}
+.seg button{font:600 15px/1 inherit;font-family:inherit;color:var(--ink);background:transparent;border:0;padding:0 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--chip);color:var(--chipink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+.cd{font:inherit;color:inherit;text-align:left;background:var(--panel);border:1px solid var(--rule);padding:10px 14px;cursor:pointer;min-height:44px}
+.cd[aria-pressed=true]{outline:2.5px solid var(--ink);outline-offset:-2.5px}
+.cd b{font-size:17px}
+.cd span{display:block;font-size:13px;color:var(--mute)}
+.mapbox{position:relative}
+.mp{position:relative;height:min(78vh,860px);min-height:420px;background:var(--map);border:1px solid var(--rule)}
+#map{position:absolute;inset:0;background:var(--map)}
+#cv{position:absolute;inset:0;pointer-events:none;z-index:450}
+.leaflet-container{font-family:inherit;background:var(--map)}
+.leaflet-control-zoom a{background:var(--panel)!important;color:var(--ink)!important;border-color:var(--rule)!important}
+.legend{position:absolute;right:10px;top:10px;z-index:500;background:var(--panel);border:1px solid var(--rule);padding:8px 10px;font-size:12.5px;line-height:1.3;width:236px}
+.legend b{font-weight:600}
+.legend svg{display:block;margin:4px 0 2px}
+#info{position:absolute;left:10px;bottom:10px;z-index:500;background:var(--panel);border:1px solid var(--rule);padding:10px 12px;font-size:13.5px;line-height:1.4;max-width:320px;display:none}
+#info .x{position:absolute;right:4px;top:2px;background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer;min-width:32px;min-height:32px}
+#busy{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:520;background:var(--panel);border:1px solid var(--rule);padding:4px 10px;font-size:13px;color:var(--mute);display:none}
+@media(max-width:600px){.mp{height:auto;aspect-ratio:8/5;min-height:0}.mapbox{display:flex;flex-direction:column}.legend{position:static;order:2;width:auto;border-top:0}#info{position:static;order:3;max-width:none;border-top:0}}
+#tip{position:absolute;z-index:600;pointer-events:none;background:var(--panel);border:1px solid var(--rule);padding:8px 10px;font-size:13px;line-height:1.4;max-width:270px;box-shadow:0 4px 14px rgba(0,0,0,.18);display:none}
+.lbl{font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;text-shadow:0 0 3px var(--map),0 0 3px var(--map),0 0 3px var(--map)}
+.lbl.closed{text-decoration:line-through;color:var(--mute)}
+.far .lbl{display:none}
+.leaflet-div-icon{background:none;border:0}
+#load{position:absolute;inset:0;display:grid;place-items:center;z-index:700;color:var(--mute);background:var(--map)}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;margin-top:20px}
+@media(max-width:900px){.lower{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--rule);padding:16px}
+.card h2{font-size:18px;margin:0 0 10px}
+input[type=search]{width:100%;font:16px inherit;font-family:inherit;padding:10px 12px;min-height:44px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:6px}
+.res{margin-top:6px;display:grid}
+.res button{text-align:left;font:15px inherit;font-family:inherit;background:none;border:0;border-bottom:1px solid var(--rule);color:var(--ink);padding:10px 4px;min-height:44px;cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}
+th,td{text-align:left;padding:5px 4px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.r,th.r{text-align:right;white-space:nowrap}
+.method p{margin:0 0 10px;font-size:15px}
+.cols{columns:2 300px;column-gap:28px}
+footer{padding-top:18px;padding-bottom:40px;font-size:14px;color:var(--mute)}
+footer a,.method a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <h1>Which draft scenario makes the walk to school longer?</h1>
+  <section class="ctx" aria-labelledby="ctxh">
+    <h2 id="ctxh">About LWSD’s boundary realignment</h2>
+    <p>Lake Washington School District is redrawing school attendance boundaries and considering closing some schools. The district says enrollment is shifting and falling because of declining birth rates and changing housing patterns. It projects that Redmond-area elementary schools will be 72% full this school year and 63% full by 2030–31.</p>
+    <p>In December 2026 the district published three draft scenarios, A, B and C. Each one closes elementary schools and moves many homes to a different school. <b>Nothing is decided.</b> The district’s committee reviews community feedback on January 14–15, updated scenarios are due at open houses at the end of January 2027, and a final recommendation is planned for March 2027.</p>
+    <p class="stale"><b>This map shows the December 2026 drafts</b> (boundary data as of <span class="upd"></span>). They are expected to change at the end of January 2027, so check the district’s current maps before relying on any one address.</p>
+    <p>The district’s materials focus on school capacity. This map shows what each scenario does to something families feel every day: <b>how far children walk to school.</b> It includes every home in the area, whether or not children live there or attend a district school today. Details and the feedback survey are on the <a href="https://www.lwsd.org/realignment">district’s realignment page</a>.</p>
+  </section>
+  <p class="lede">Each arrow (or colored parcel) shows how the walk from that neighborhood to its assigned school would change, as a multiple of today’s walk. <span class="dn">Blue arrows lean left</span>: the walk gets shorter. <span class="up">Yellow arrows lean right</span>: it gets longer. <span class="yl">Red</span>: the school is no longer within LWSD's walk limit. Compare scenarios by how much yellow and red they add. Zoom in to see individual parcels, or look up an address to see its walking routes.</p>
+  <div class="ctl">
+    <div><span class="lb">Scenario</span><span class="seg" id="segSc"><button data-v="A">A</button><button data-v="B">B</button><button data-v="C">C</button></span></div>
+    <div><span class="lb">School</span><span class="seg" id="segLv"><button data-v="es">Elementary</button><button data-v="ms">Middle</button></span></div>
+    <div><span class="lb">Show</span><span class="seg" id="segVw"><button data-v="arrows">Shift arrows</button><button data-v="parcels">Colored parcels</button></span></div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="cards" id="cards"></div>
+  <div class="mapbox">
+    <div class="mp">
+      <div id="map" role="application" aria-label="Shift map"></div>
+      <canvas id="cv"></canvas>
+      <div id="tip"></div>
+      <div id="busy"></div>
+      <div id="load">Loading map data…</div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div id="info" aria-live="polite"></div>
+  </div>
+  <div class="lower">
+    <div class="card">
+      <h2>Look up an address</h2>
+      <input type="search" id="q" placeholder="House number and street, e.g. 166th Ave NE" autocomplete="off" aria-label="Address">
+      <div class="res" id="res"></div>
+      <div id="addr"></div>
+    </div>
+    <div class="card method">
+      <h2>How to read this</h2>
+      <div class="cols">
+        <p><b>Zoomed out</b>, nearby homes are grouped and each arrow is placed where its homes are. Its <b>length and steepness</b> both grow with the change <b>relative to today’s walk</b>: it is measured as a multiple of today’s walk, so a walk that goes from 0.5 to 1 mile (2×) draws longer than one that goes from 3 to 3.5 miles (1.17×). The scale treats halving and doubling alike: a ½× arrow is as long as a 2× arrow. Small changes lie nearly flat, and walks that grow to 4× or more (or shrink to ¼×) stand steepest and longest. Every arrow is drawn the same weight and stands for roughly the same number of homes, so built-up neighborhoods get <b>more arrows</b> packed closer together, and rural areas get a sparse scatter. The average includes homes that keep their school. Gray dots mark areas where the walk changes by less than 20% either way (between 0.8× and 1.2×).</p>
+        <p><b>Zoomed in</b> to street level, every residential parcel is drawn and tinted by its own change, with one arrow per parcel. Streets, paths and street names appear so you can find your block. Hover or tap anything for details. <b>Colored parcels</b> (at the top) swaps the arrows for parcels shaded by the same colors at every zoom; looking up an address switches to that view too.</p>
+        <p><b>Walk limits.</b> LWSD says elementary students can walk up to <b>1.5 miles</b> and middle school students up to <b>2 miles</b>; beyond that they can ride the bus. Red means the home was within the limit today and would be beyond it under the scenario, with a walk at least 20% longer. A home that only edges past the limit by a few percent stays gray.</p>
+        <p><b>Data.</b> Homes are King County assessor residential parcels (an apartment or condo complex is one parcel) in the current Redmond High School area plus areas a scenario moves into Redmond-area schools. The map shows where homes are, not how many students live there. Scenario boundaries come from <a href="https://www.lwsdboundaries.com/">lwsdboundaries.com</a>, a parent-digitized version of LWSD's Dec 2026 draft maps, not district GIS. Middle-school assignment follows the district's feeder table. Distances are the shortest walking routes on OpenStreetMap streets, sidewalks and paths. Trails mapped as dirt or gravel (through parks and greenbelts, for example) are left out, since they aren’t everyday routes to school. Distances are rounded to the nearest 0.1 mile as Google Maps reports them (so 1.52 miles counts as 1.5, within a 1.5-mile limit), which can differ from LWSD's safe-walk routes. Choice programs and staying at a current school are not modeled.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  Sources: <a href="https://www.lwsd.org/realignment">LWSD realignment</a> (Board study session, Dec 7, 2026) · <a href="https://www.lwsd.org/services/transportation">LWSD walk limits</a> · <a href="https://www.lwsdboundaries.com/">lwsdboundaries.com</a> boundary data, updated <span id="upd"></span> · King County GIS parcels · © OpenStreetMap contributors. Unofficial analysis, not produced or endorsed by the school district.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const MI = 1609.344, LAT0 = 47.69, KX = Math.cos(LAT0*Math.PI/180)*111320, KY = 110540, MIN_PCT = .2, MAX_X = 4;
+const Z_STREETS = 13.5, Z_PARCELS = 15, Z_PARCEL_ARROWS = 15.75, Z_LABELS = 15.25;
+const SCS = ['A', 'B', 'C'], LVN = {es: 'elementary', ms: 'middle'};
+const st = {sc: 'A', lv: 'es', vw: 'arrows', gr: 16};
+// parcel view: colored parcels instead of arrows (chosen at the top, or always while an address is picked)
+const pmode = () => sel || st.vw === 'parcels';
+let P, B, LIM, map, sel = null, vis = [], COL = {}, schLayer, PW;
+let PG = null, ST = null, RT = null; const pending = {};
+const $ = id => document.getElementById(id);
+const probe = document.createElement('i'); probe.style.display = 'none'; document.body.appendChild(probe);
+const css = n => { probe.style.color = 'var(' + n + ')'; return getComputedStyle(probe).color; };
+const alpha = (c, a) => c.replace(/^rgb\(([^)]+)\)$/, 'rgba($1,' + a + ')');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mi = m => (m/MI).toFixed(1) + ' mi';
+const rel = (c, n) => c > 0 ? n/c - 1 : 0;
+const pctTxt = f => { const r = 1 + f; return (r >= 9.95 ? Math.round(r) : r.toFixed(1)) + '×'; }; // new walk as a multiple of today's
+const sgn = d => (d > 0 ? '+' : d < 0 ? '−' : '±') + Math.abs(d).toFixed(1) + ' mi';
+
+async function getJSON(url, onp) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url + ' ' + r.status);
+  const rd = r.body.getReader(), ch = []; let n = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; ch.push(value); n += value.length; onp && onp(n); }
+  return JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()));
+}
+function busy(msg) { const b = $('busy'); b.textContent = msg || ''; b.style.display = msg ? 'block' : 'none'; }
+function lazy(name, url, done) {
+  if (pending[name]) return pending[name];
+  return pending[name] = getJSON(url, n => busy('Loading ' + name + '… ' + (n/1048576).toFixed(1) + ' MB'))
+    .then(d => { busy(); done(d); draw(); return d; }).catch(e => { busy('Could not load ' + name); });
+}
+
+// ---------- web-mercator world coords (zoom 0, 256px) for fast drawing ----------
+const wx = lon => (lon + 180)/360*256;
+const wy = lat => { const s = Math.sin(lat*Math.PI/180); return (.5 - Math.log((1 + s)/(1 - s))/(4*Math.PI))*256; };
+let VS, VX, VY; // per-frame transform: px = wx*VS - VX
+function frame() {
+  VS = 2**map.getZoom();
+  const po = map.getPixelOrigin(), lp = map.containerPointToLayerPoint([0, 0]);
+  VX = po.x + lp.x; VY = po.y + lp.y;
+}
+function decode(enc) { // delta-int (1e-5 deg) -> Float64Array of world x,y
+  const n = enc.length/2, out = new Float64Array(enc.length); let x = 0, y = 0;
+  for (let i = 0; i < n; i++) { x += enc[2*i]; y += enc[2*i + 1]; out[2*i] = wx(x/1e5); out[2*i + 1] = wy(y/1e5); }
+  return out;
+}
+
+const ci = n => P.cols.indexOf(n);
+function acc(sc, lv) {
+  const nc = P.cols.length, a = ci('cur_' + lv), b = ci(sc + '_' + lv);
+  return {cs: r => r[4+a], ns: r => r[4+b], cd: r => r[4+nc+a], nd: r => r[4+nc+b]};
+}
+function kindOf(cs, ns, c, n, lv) {
+  // changes under 20% of today's walk count as no change
+  if (cs === ns) return 0; const f = rel(c, n), lim = LIM[lv]*MI;
+  if (Math.abs(f) < MIN_PCT) return 0; if (c <= lim && n > lim) return 3; return f > 0 ? 2 : 1;
+}
+
+// ---------- grouping for the overview ----------
+// Small maps (phones) draw a miniature of the laptop view: arrow spacing and size shrink with the map's width,
+// so the same area keeps a similar number of arrows instead of thinning out.
+const uiK = () => Math.min(1, Math.max(.5, map.getContainer().clientWidth/1100));
+const GR = () => st.gr*uiK();
+function hexSizeM() { const mpp = 156543.03*Math.cos(LAT0*Math.PI/180)/2**map.getZoom(); return GR()*mpp/Math.sqrt(3); }
+function hexOf(lon, lat, size) {
+  const x = (lon + 122.1)*KX, y = (lat - LAT0)*KY;
+  const q = (Math.sqrt(3)/3*x - y/3)/size, r = (2/3*y)/size;
+  let rx = Math.round(q), rz = Math.round(r), ry = Math.round(-q-r);
+  const dx = Math.abs(rx-q), dz = Math.abs(rz-r), dy = Math.abs(ry+q+r);
+  if (dx > dy && dx > dz) rx = -ry-rz; else if (dy <= dz) rz = -rx-ry;
+  // quadrant of the point inside its hex, so each cell can split into up to 4 sub-groups
+  const cx = size*Math.sqrt(3)*(rx + rz/2), cy = size*1.5*rz;
+  return [rx + ',' + rz, (x > cx ? 1 : 0) + (y > cy ? 2 : 0)];
+}
+const newGroup = () => ({x: 0, y: 0, n: 0, moved: 0, lost: 0, sd: 0, cd: 0, nd: 0, flows: {}});
+function mergeInto(a, b) {
+  a.x += b.x; a.y += b.y; a.n += b.n; a.moved += b.moved; a.lost += b.lost; a.sd += b.sd; a.cd += b.cd; a.nd += b.nd;
+  for (const k in b.flows) a.flows[k] = (a.flows[k] || 0) + b.flows[k];
+}
+let cellKey = '', cellOut = [];
+const hash = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+// Density is shown by arrow count (as in election shift maps): every arrow stands for roughly the same
+// number of homes, so built-up cells split into up to 4 arrows and sparse cells get one.
+function cells() {
+  const size = hexSizeM(), key = st.sc + st.lv + GR().toFixed(2) + '@' + map.getZoom();
+  if (key === cellKey) return cellOut;
+  const v = acc(st.sc, st.lv), lim = LIM[st.lv]*MI, m = new Map();
+  for (const r of P.rows) {
+    const [k, sub] = hexOf(r[0], r[1], size);
+    let c = m.get(k);
+    if (!c) { c = {n: 0, ch: [null, null, null, null]}; m.set(k, c); }
+    const g = c.ch[sub] || (c.ch[sub] = Object.assign(newGroup(), {sub}));
+    const cs = v.cs(r), ns = v.ns(r), cd = v.cd(r), nd = v.nd(r), i = r.i;
+    g.x += PW[2*i]; g.y += PW[2*i + 1]; g.n++; c.n++; g.sd += nd - cd; g.cd += cd; g.nd += nd;
+    if (cs !== ns) { g.moved++; if (cd <= lim && nd > lim) g.lost++; }
+    const fk = cs + '>' + ns; g.flows[fk] = (g.flows[fk] || 0) + 1;
+  }
+  // homes per arrow: the busiest fifth of cells get the full 4 arrows
+  const ns = [...m.values()].map(c => c.n).sort((a, b) => a - b);
+  const per = Math.max(1, ns[Math.floor(ns.length*.8)]/4);
+  const out = [];
+  for (const [ck, c] of m) {
+    const ch = c.ch.filter(Boolean).sort((a, b) => b.n - a.n);
+    const k = Math.min(ch.length, Math.max(1, Math.round(c.n/per)));
+    const keep = ch.slice(0, k);
+    for (const g of ch.slice(k)) { // fold small sub-groups into the nearest kept one
+      let best = keep[0], bd = Infinity;
+      for (const h of keep) { const d = (h.x/h.n - g.x/g.n)**2 + (h.y/h.n - g.y/g.n)**2; if (d < bd) { bd = d; best = h; } }
+      mergeInto(best, g);
+    }
+    for (const g of keep) {
+      g.x /= g.n; g.y /= g.n; g.d = g.sd/g.n/MI; g.cd /= g.n; g.nd /= g.n; g.f = rel(g.cd, g.nd);
+      g.kind = !g.moved || Math.abs(g.f) < MIN_PCT ? 0 : g.lost*2 >= g.n ? 3 : g.f > 0 ? 2 : 1;
+      // stable id across scenarios (grouping depends only on where homes are), used to animate between them;
+      // a small fixed offset per group breaks up the visible grid in sparse areas (position only, never values)
+      g.id = ck + ':' + g.sub; const hsh = hash(g.id);
+      g.jx = ((hsh & 1023)/511.5 - 1)*GR()*.17; g.jy = (((hsh >>> 10) & 1023)/511.5 - 1)*GR()*.17;
+      out.push(g);
+    }
+  }
+  cellKey = key; return cellOut = out;
+}
+
+// ---------- arrow geometry ----------
+// Arrows are scaled by the new walk as a multiple of today's (f = new/today − 1), on a log scale so halving
+// and doubling draw the same length, and a long rural walk that grows by a mile reads smaller than a short
+// walk that doubles. t runs 0..1 from the 20% "no change" threshold up to 4× (or ¼×) today's walk.
+const LX0 = Math.log2(1 + MIN_PCT), LX1 = Math.log2(MAX_X);
+const tOf = f => Math.min(1, Math.max(0, (Math.abs(Math.log2(Math.max(1e-3, 1 + f))) - LX0)/(LX1 - LX0)));
+// length: power scale with a floor that keeps a visible shaft behind the head
+const alen = (f, s) => s*(.7 + .9*Math.pow(tOf(f), .7));
+// angle steepens with the size of the change (16° at 1.2×, 50° at 4× or more), as in election shift maps
+const angOf = f => (16 + 34*Math.pow(tOf(f), .6))*Math.PI/180;
+const AW = 1.7; // every overview arrow has the same weight; density comes from how many arrows there are
+// Tapered shaft (thin tail, fuller at the head) with a solid triangular head, as one filled polygon.
+// sc < 1 shrinks the arrow toward its center (used while animating between scenarios).
+function arrowGeom(x, y, f, s, lw, sc = 1) {
+  const L = alen(f, s)*sc, ANG = angOf(f), dir = f >= 0 ? 1 : -1;
+  const ux = dir*Math.cos(ANG), uy = -Math.sin(ANG), nx = -uy, ny = ux;
+  const x0 = x - ux*L/2, y0 = y - uy*L/2, tx = x0 + ux*L, ty = y0 + uy*L;
+  const h = Math.min(6.5*Math.min(1, s/12.8), L*.42), hw = h*.45 + lw*.4, w0 = lw*.18, w1 = lw*.55, bx = tx - ux*h, by = ty - uy*h;
+  return {x0, y0, tx, ty, pts: [[x0 + nx*w0, y0 + ny*w0], [bx + nx*w1, by + ny*w1], [bx + nx*hw, by + ny*hw], [tx, ty],
+    [bx - nx*hw, by - ny*hw], [bx - nx*w1, by - ny*w1], [x0 - nx*w0, y0 - ny*w0]]};
+}
+function arrow(ctx, x, y, f, s, lw, col, halo, sc) {
+  const G = arrowGeom(x, y, f, s, lw, sc);
+  ctx.beginPath(); ctx.moveTo(G.pts[0][0], G.pts[0][1]); for (const [px, py] of G.pts.slice(1)) ctx.lineTo(px, py); ctx.closePath();
+  if (halo) { ctx.strokeStyle = halo; ctx.lineWidth = 2; ctx.stroke(); }
+  ctx.fillStyle = col; ctx.fill();
+  return [G.x0, G.y0, G.tx, G.ty];
+}
+// Visual state of one arrow. Blue and yellow fade for small changes so big ones stand out; red (newly
+// beyond the walk limit) stays strong. Everything is a little transparent so overlaps build up darker.
+let RGB = {};
+const CA = .8; // one opacity for arrows, colored parcels and the legend, so all three show the same colors
+const rgbOf = c => (c.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number);
+const rgbStr = v => 'rgb(' + v.join(',') + ')';
+function look(f, kind) {
+  if (!kind) return {f: 0, on: 0, rgb: RGB.gray, a: 0};
+  return {f, on: 1, rgb: RGB[kind], a: CA};
+}
+function mix(A, B, e) {
+  if (!A.on) A = {...B, on: 0}; if (!B.on) B = {...A, on: 0};
+  const l = (a, b) => a + (b - a)*e;
+  return {f: l(A.f, B.f), on: l(A.on, B.on), rgb: A.rgb.map((v, i) => Math.round(l(v, B.rgb[i]))), a: l(A.a, B.a)};
+}
+const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;
+const ANIM_MS = 600;
+let anim = null, hl = null; // anim: {prev: Map(id → look), t0}; hl: id of the hovered arrow
+const hlf = id => !hl || hl === id ? 1 : .18;
+
+// ---------- drawing ----------
+const cv = $('cv'), ctx = cv.getContext('2d');
+let W = 0, H = 0;
+const inView = (x, y, pad) => x > -pad && y > -pad && x < W + pad && y < H + pad;
+function draw() {
+  if (!map) return;
+  const el = map.getContainer(), dpr = devicePixelRatio || 1; W = el.clientWidth; H = el.clientHeight;
+  if (cv.width !== Math.round(W*dpr) || cv.height !== Math.round(H*dpr)) { cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  frame();
+  const z = map.getZoom(); vis = [];
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // with an address picked, the map shows colored parcels instead of arrows, at any zoom
+  if (z >= Z_PARCELS || pmode()) { if (PG) drawParcels(); else lazy('parcels', 'parcels_geo.json', d => { PG = d.map(decode); }); }
+  if (z >= Z_STREETS) { if (ST) drawStreets(z); else lazy('streets', 'streets.json', prepStreets); }
+  if (!pmode()) { if (z >= Z_PARCEL_ARROWS) drawParcelArrows(); else drawCells(); }
+  if (sel && RT && ST) drawRoutes();
+  drawSchools(z);
+  if (sel) { const i = sel.i, x = PW[2*i]*VS - VX, y = PW[2*i + 1]*VS - VY; ctx.strokeStyle = COL.ink; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, 11, 0, 7); ctx.stroke(); }
+}
+function drawCells() {
+  const gs = cells(), s = GR()*.8, aw = AW*Math.max(.65, uiK());
+  let e = 1;
+  if (anim) {
+    e = Math.min(1, (performance.now() - anim.t0)/ANIM_MS);
+    if (e >= 1) anim = null; else { if (!anim.raf) anim.raf = requestAnimationFrame(() => { if (anim) anim.raf = 0; draw(); }); e = ease(e); }
+  }
+  const items = [];
+  for (const g of gs) {
+    g.sx = g.x*VS - VX + g.jx; g.sy = g.y*VS - VY + g.jy; g.on = inView(g.sx, g.sy, 60);
+    if (!g.on) continue;
+    const nw = look(g.f, g.kind), v = anim ? mix(anim.prev.get(g.id) || nw, nw, e) : nw;
+    items.push([g, v, 'g' + g.id]);
+  }
+  ctx.fillStyle = COL.gray;
+  for (const [g, v, id] of items) {
+    if (!g.kind) vis.push({g, pts: [[g.sx, g.sy]]});
+    if (v.on >= 1) continue;
+    ctx.globalAlpha = .5*(1 - v.on)*hlf(id); ctx.beginPath(); ctx.arc(g.sx, g.sy, 1.1*Math.max(.7, uiK()), 0, 7); ctx.fill();
+  }
+  // faint, small changes first; strong ones and the hovered arrow on top
+  const arrows = items.filter(([, v]) => v.on > 0).sort((p, q) => (p[2] === hl) - (q[2] === hl) || p[1].a - q[1].a);
+  for (const [g, v, id] of arrows) {
+    ctx.globalAlpha = v.a*Math.min(1, v.on*1.5)*hlf(id);
+    const on = id === hl;
+    if (on) ctx.globalAlpha = 1;
+    const [x0, y0, tx, ty] = arrow(ctx, g.sx, g.sy, v.f, on ? s*1.3 : s, on ? aw*1.5 : aw, rgbStr(v.rgb), on ? COL.ink : null, v.on);
+    if (g.kind) vis.push({g, pts: [[x0, y0], [g.sx, g.sy], [tx, ty]]});
+  }
+  ctx.globalAlpha = 1;
+}
+function parcelInfo(i) {
+  const r = P.rows[i], v = acc(st.sc, st.lv);
+  const cs = v.cs(r), ns = v.ns(r), c = v.cd(r), n = v.nd(r);
+  return {r, cs, ns, c, n, d: (n - c)/MI, f: rel(c, n), kind: kindOf(cs, ns, c, n, st.lv)};
+}
+function drawParcels() {
+  const fills = pmode() ? {0: alpha(COL.parcel, .9), 1: alpha(COL[1], CA), 2: alpha(COL[2], CA), 3: alpha(COL[3], CA)}
+                    : {0: alpha(COL.parcel, .9), 1: alpha(COL[1], .28), 2: alpha(COL[2], .28), 3: alpha(COL[3], .38)};
+  ctx.lineWidth = map.getZoom() < 15 ? .3 : .8; ctx.strokeStyle = COL.pline;
+  for (let i = 0; i < PG.length; i++) {
+    const pg = PG[i]; if (!pg.length) continue;
+    const x0 = pg[0]*VS - VX, y0 = pg[1]*VS - VY; if (!inView(x0, y0, 300)) continue;
+    ctx.beginPath(); ctx.moveTo(x0, y0);
+    for (let k = 2; k < pg.length; k += 2) ctx.lineTo(pg[k]*VS - VX, pg[k + 1]*VS - VY);
+    const p = parcelInfo(i);
+    ctx.closePath(); ctx.fillStyle = fills[p.kind]; ctx.fill(); if (map.getZoom() >= 14) ctx.stroke();
+    if (pmode()) vis.push({p, pts: [[PW[2*i]*VS - VX, PW[2*i + 1]*VS - VY]]});
+  }
+}
+function drawParcelArrows() {
+  const s = 20, halo = alpha(COL.map, .9);
+  for (let i = 0; i < P.rows.length; i++) {
+    const x = PW[2*i]*VS - VX, y = PW[2*i + 1]*VS - VY; if (!inView(x, y, 40)) continue;
+    const p = parcelInfo(i);
+    if (!p.kind) { vis.push({p, pts: [[x, y]]}); continue; }
+    const v = look(p.f, p.kind); ctx.globalAlpha = v.a*hlf('p' + i);
+    const [x0, y0, tx, ty] = arrow(ctx, x, y, p.f, s, p.r[2] ? 2.6 : 1.7, COL[p.kind], halo);
+    vis.push({p, pts: [[x0, y0], [x, y], [tx, ty]]});
+  }
+  ctx.globalAlpha = 1;
+}
+// streets
+function prepStreets(d) {
+  ST = {names: d.names, edges: d.edges.map(e => ({a: e[0], b: e[1], c: e[2], n: e[3], g: decode(e[4])})), roads: d.roads.map(r => ({c: r[0], g: decode(r[2])})), labels: d.labels.map(l => ({x: wx(l[0]), y: wy(l[1]), ang: l[2], t: abbr(d.names[l[3]]), c: l[4]}))};
+  ST.byKey = new Map(ST.edges.map((e, i) => [e.a*65536 + e.b, i]));
+}
+const abbr = s => s.replace(/Northeast/g, 'NE').replace(/Northwest/g, 'NW').replace(/Southeast/g, 'SE').replace(/Avenue/g, 'Ave').replace(/Street/g, 'St').replace(/Road/g, 'Rd').replace(/Place/g, 'Pl').replace(/Court/g, 'Ct').replace(/Parkway/g, 'Pkwy').replace(/Drive/g, 'Dr').replace(/Way$/, 'Way').replace(/Lane/g, 'Ln').replace(/Boulevard/g, 'Blvd').replace(/Trail/g, 'Trl');
+function strokeEdges(filter, color, width, dash, list) {
+  ctx.beginPath();
+  for (const e of list || ST.roads) {
+    if (!filter(e)) continue; const g = e.g;
+    const x0 = g[0]*VS - VX, y0 = g[1]*VS - VY, x1 = g[g.length - 2]*VS - VX, y1 = g[g.length - 1]*VS - VY;
+    if (!inView(x0, y0, 200) && !inView(x1, y1, 200)) continue;
+    ctx.moveTo(x0, y0); for (let k = 2; k < g.length; k += 2) ctx.lineTo(g[k]*VS - VX, g[k + 1]*VS - VY);
+  }
+  ctx.setLineDash(dash || []); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke(); ctx.setLineDash([]);
+}
+function drawStreets(z) {
+  const k = Math.max(.6, (z - 12.5)/2.5);
+  if (z >= 16) strokeEdges(e => e.c === 5, COL.path, 1, [2, 3], ST.edges);
+  if (z >= 14.5) { strokeEdges(e => e.c === 4, COL.roadcase, 2*k + 1); strokeEdges(e => e.c === 4, COL.road, 2*k); }
+  strokeEdges(e => e.c <= 3, COL.roadcase, 3.2*k + 1.4);
+  strokeEdges(e => e.c === 3, COL.road, 3.2*k);
+  strokeEdges(e => e.c <= 2, COL.major, 4.2*k);
+  if (z >= Z_LABELS) {
+    ctx.font = '600 11px "Schibsted Grotesk", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 3; ctx.strokeStyle = COL.map; ctx.fillStyle = COL.mute;
+    const placed = [];
+    for (const l of ST.labels) {
+      if (l.c === 4 && z < 16.5) continue;
+      const x = l.x*VS - VX, y = l.y*VS - VY; if (!inView(x, y, 80)) continue;
+      const r = (l.w || (l.w = ctx.measureText(l.t).width))/2 + 6;
+      if (placed.some(q => (q[0] - x)**2 + (q[1] - y)**2 < (q[2] + r)**2*.55)) continue;
+      placed.push([x, y, r]);
+      ctx.save(); ctx.translate(x, y); ctx.rotate(l.ang*Math.PI/180); ctx.strokeText(l.t, 0, 0); ctx.fillText(l.t, 0, 0); ctx.restore();
+    }
+  }
+}
+// routes
+function prepRoutes(d) {
+  const u16 = s => new Uint16Array(Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer), i32 = s => new Int32Array(Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer);
+  const lon = i32(d.lon), lat = i32(d.lat), NX = new Float64Array(d.n), NY = new Float64Array(d.n);
+  for (let i = 0; i < d.n; i++) { NX[i] = wx(lon[i]/1e6); NY[i] = wy(lat[i]/1e6); }
+  const u8 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  RT = {NX, NY, pu: u16(d.pu), pv: u16(d.pv), pend: u8(d.pend), pqx: i32(d.pqx), pqy: i32(d.pqy), school: d.school, pred: {}, raw: d.pred, u16};
+}
+// Route for parcel i to the school in parcels.json column `col`: home → its point on the street → the street
+// end the shortest route uses → … → the school's point on its street → the school.
+function routeLine(i, col) {
+  const name = P.schools[P.rows[i][4 + col]];
+  if (!RT.pred[name]) RT.pred[name] = RT.u16(RT.raw[name]);
+  const pred = RT.pred[name], pts = [PW[2*i], PW[2*i + 1], wx(RT.pqx[i]/1e6), wy(RT.pqy[i]/1e6)];
+  let a = (RT.pend[i] >> col) & 1 ? RT.pv[i] : RT.pu[i], guard = 0;
+  pts.push(RT.NX[a], RT.NY[a]);
+  while (pred[a] !== 65535 && guard++ < 20000) {
+    const b = pred[a], key = Math.min(a, b)*65536 + Math.max(a, b), e = ST.edges[ST.byKey.get(key)];
+    if (e) { const g = e.g, fwd = e.a === a; for (let k = 0; k < g.length; k += 2) { const j = fwd ? k : g.length - 2 - k; pts.push(g[j], g[j + 1]); } }
+    else pts.push(RT.NX[b], RT.NY[b]);
+    a = b;
+  }
+  const q = RT.school[name], s = B.schools.find(x => x.name === name);
+  if (q) pts.push(wx(q[0]), wy(q[1]));
+  if (s) pts.push(wx(s.lon), wy(s.lat));
+  return pts;
+}
+function strokePts(pts, col, w, dash, halo) {
+  ctx.beginPath(); ctx.moveTo(pts[0]*VS - VX, pts[1]*VS - VY);
+  for (let k = 2; k < pts.length; k += 2) ctx.lineTo(pts[k]*VS - VX, pts[k + 1]*VS - VY);
+  if (halo) { ctx.setLineDash([]); ctx.strokeStyle = halo; ctx.lineWidth = w + 3; ctx.stroke(); }
+  ctx.setLineDash(dash || []); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.stroke(); ctx.setLineDash([]);
+}
+let routeCache = {};
+function drawRoutes() {
+  const i = sel.i, p = parcelInfo(i), key = i + st.sc + st.lv;
+  if (!routeCache[key]) routeCache = {[key]: {cur: routeLine(i, ci('cur_' + st.lv)), nxt: p.cs === p.ns ? null : routeLine(i, ci(st.sc + '_' + st.lv))}};
+  const R = routeCache[key], halo = alpha(COL.map, .9);
+  strokePts(R.cur, COL.ink, 2.6, [7, 5], halo);
+  if (R.nxt) strokePts(R.nxt, COL[p.kind || 2], 3.4, null, halo);
+}
+
+// ---------- tooltip ----------
+function tip(e) {
+  const t = $('tip'), x = e.containerPoint.x, y = e.containerPoint.y;
+  let best = null, bd = 12*12;
+  for (const v of vis) for (const [px, py] of v.pts) { const d = (px - x)**2 + (py - y)**2; if (d < bd) { bd = d; best = v; } }
+  const nh = best && (best.g ? (best.g.kind ? 'g' + best.g.id : null) : best.p.kind ? 'p' + best.p.r.i : null);
+  if (nh !== hl) { hl = nh; draw(); }
+  if (!best) { t.style.display = 'none'; return; }
+  const S = P.schools, lim = LIM[st.lv];
+  if (best.p) {
+    const p = best.p, cls = ['', 'dn', 'up', 'yl'][p.kind]; // same colors as the map: gray (no class) under a 20% change
+    t.innerHTML = `<b>${esc(p.r[3] || 'Parcel')}</b>${p.r[2] ? ' · multi-family' : ''}<br>` + (p.cs === p.ns ? `Stays at ${esc(S[p.cs])}, ${mi(p.c)}` :
+      `${esc(S[p.cs])} ${mi(p.c)} → ${esc(S[p.ns])} ${mi(p.n)}<br><span class="${cls}">${sgn(p.d)} (${pctTxt(p.f)})</span>` + (p.kind === 3 ? ` <span class="yl">beyond the ${lim}-mi walk limit</span>` : ''));
+  } else {
+    const g = best.g, cls = ['', 'dn', 'up', 'yl'][g.kind];
+    const flows = Object.entries(g.flows).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([f]) => {
+      const [a, b] = f.split('>').map(Number); return a === b ? 'Stays at ' + esc(S[a]) : esc(S[a]) + ' → ' + esc(S[b]); }).join('<br>');
+    t.innerHTML = `<b>This area</b><br>${flows}<br>` + (g.kind ? `Average walk ${mi(g.cd)} → ${mi(g.nd)} <span class="${cls}">${sgn(g.d)} (${pctTxt(g.f)})</span>` : `Little or no change${g.moved ? ` (${pctTxt(g.f)})` : ''}`)
+      + (g.kind === 3 ? `<br><span class="yl">Most homes here lose a school within ${lim} mi</span>` : '') + `<br><span class="note">Zoom in to see each parcel</span>`;
+  }
+  t.style.display = 'block';
+  t.style.left = Math.min(W - t.offsetWidth - 6, x + 12) + 'px';
+  t.style.top = Math.min(H - t.offsetHeight - 6, y + 12) + 'px';
+}
+
+// ---------- basemap ----------
+let baseLayers = [];
+function base() {
+  baseLayers.forEach(l => l.remove()); baseLayers = [];
+  const rd = L.canvas({padding: .3}), add = l => baseLayers.push(l.addTo(map));
+  if (B.water) add(L.geoJSON(B.water, {renderer: rd, interactive: false, style: {stroke: false, fillColor: css('--water'), fillOpacity: 1}}));
+  for (const r of B.roads) add(L.geoJSON(r.geom, {renderer: rd, interactive: false, style: {color: css('--roadcase'), weight: r.cls === 2 ? 1.6 : 2.4, opacity: 1}}));
+  add(L.geoJSON(B.study, {renderer: rd, interactive: false, style: {color: css('--outline'), weight: 1, opacity: .7, fill: false}}));
+}
+function drawSchools(z) {
+  const want = st.lv === 'es' ? 'ES' : 'MS', ink = COL.ink, bg = COL.map, k = uiK();
+  // label threshold follows the map's width, so a phone labels schools at the same view a laptop does
+  const labelZ = 12.5 + Math.log2(Math.min(1, map.getContainer().clientWidth/1368)) - .25, fs = 12.5*Math.max(.72, k);
+  ctx.font = `600 ${fs}px "Schibsted Grotesk", system-ui, sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  const list = [];
+  for (const s of B.schools) {
+    if (s.type !== want) continue;
+    const x = (s.wx ??= wx(s.lon))*VS - VX, y = (s.wy ??= wy(s.lat))*VS - VY; if (!inView(x, y, 100)) continue;
+    const closed = s.closed.includes(st.sc), r = (z >= 15 ? 8 : 6)*Math.max(.65, k);
+    list.push({s, x, y, closed, r});
+    ctx.lineWidth = 2; ctx.strokeStyle = bg; ctx.fillStyle = ink;
+    ctx.beginPath();
+    if (want === 'MS') ctx.rect(x - r, y - r, 2*r, 2*r); else ctx.arc(x, y, r, 0, 7);
+    if (closed) { ctx.fillStyle = bg; ctx.fill(); ctx.strokeStyle = ink; ctx.stroke(); ctx.beginPath(); ctx.moveTo(x - r*.6, y - r*.6); ctx.lineTo(x + r*.6, y + r*.6); ctx.moveTo(x + r*.6, y - r*.6); ctx.lineTo(x - r*.6, y + r*.6); ctx.stroke(); }
+    else { ctx.fill(); ctx.stroke(); }
+  }
+  const placed = [];
+  for (const {s, x, y, closed, r} of list.sort((a, b) => b.closed - a.closed)) {
+    if (z < labelZ && !(closed && z >= 10.25)) continue; // closing schools stay labeled when zoomed out
+    const t = s.name + (closed ? ' (closes)' : ''), w = ctx.measureText(t).width, lx = x + r + 4, box = [lx - 2, y - fs*.65, lx + w + 2, y + fs*.65];
+    if (placed.some(q => box[0] < q[2] && box[2] > q[0] && box[1] < q[3] && box[3] > q[1])) continue;
+    placed.push(box);
+    ctx.lineWidth = 4; ctx.strokeStyle = bg; ctx.strokeText(t, lx, y);
+    ctx.fillStyle = closed ? COL.mute : ink; ctx.fillText(t, lx, y);
+    if (closed) ctx.fillRect(lx, y, w, 1.2);
+  }
+}
+function schools() {}
+
+// ---------- legend ----------
+function legend() {
+  // one simple legend for both views (arrows and colored parcels)
+  const lim = LIM[st.lv];
+  const routes = sel ? `<svg width="216" height="22" aria-hidden="true"><path d="M2 11H30" stroke="${COL.ink}" stroke-width="2.6" stroke-dasharray="7 5"/><text x="38" y="15" font-size="11" fill="currentColor">route today</text><path d="M112 11H140" stroke="${COL[parcelInfo(sel.i).kind || 2]}" stroke-width="3.4"/><text x="146" y="15" font-size="11" fill="currentColor">route in ${st.sc}</text></svg>` : '';
+  const sw = (c, a, txt) => `<svg width="216" height="22" aria-hidden="true"><rect x="2" y="4" width="22" height="14" rx="2" fill="${c}" fill-opacity="${a}" stroke="${COL.pline}"/><text x="32" y="15" font-size="11" fill="currentColor">${txt}</text></svg>`;
+  $('legend').innerHTML = `<b>Walk in Scenario ${st.sc} vs. today</b>` + sw(COL[1], CA, 'shorter walk') + sw(COL[2], CA, 'longer walk')
+    + sw(COL[3], CA, `now beyond the ${lim}-mi walk limit`) + sw(COL.parcel, .9, 'about the same (under 20%)') + routes;
+}
+
+// ---------- cards ----------
+function cards() {
+  $('cards').innerHTML = SCS.map(sc => {
+    const closed = B.schools.filter(x => x.closed.includes(sc) && x.type === 'ES').map(x => x.name.replace(/ ES$/, ''));
+    return `<button class="cd" data-v="${sc}" aria-pressed="${sc === st.sc}"><b>Scenario ${sc}</b><span>Closes ${esc(closed.join(', '))} elementary</span></button>`; }).join('');
+}
+
+// ---------- address ----------
+// Addresses are stored the way the county writes them ("10421 166TH AVE NE"). People type "Northeast",
+// "Avenue", "166th Ave. NE #202, Redmond, WA 98052" or the words in another order, so both sides are reduced
+// to tokens and every typed token must start some token of the address.
+const ABBR = {NORTHEAST: 'NE', NORTHWEST: 'NW', SOUTHEAST: 'SE', SOUTHWEST: 'SW', NORTH: 'N', SOUTH: 'S', EAST: 'E', WEST: 'W',
+  AVENUE: 'AVE', AV: 'AVE', STREET: 'ST', PLACE: 'PL', COURT: 'CT', ROAD: 'RD', DRIVE: 'DR', LANE: 'LN', TERRACE: 'TER',
+  CIRCLE: 'CIR', PARKWAY: 'PKWY', CRESCENT: 'CRES', BOULEVARD: 'BLVD', TRAIL: 'TRL', WY: 'WAY', STR: 'ST', PLC: 'PL', CRT: 'CT'};
+function addrTokens(s) {
+  s = String(s).toUpperCase().split(',')[0]                        // drop ", Redmond, WA 98052"
+    .replace(/\s(#|APT|UNIT|STE|SUITE|BLDG|NO)\b.*$/, '')         // drop unit numbers
+    .replace(/#.*$/, '').replace(/[^A-Z0-9 ]/g, ' ');
+  const t = s.split(/\s+/).filter(Boolean).map(w => ABBR[w] || w);
+  while (t.length > 1 && ((/^\d{5}$/.test(t[t.length - 1]) && /^\d+$/.test(t[0])) || t[t.length - 1] === 'WA' || t[t.length - 1] === 'USA')) t.pop();
+  return t;
+}
+let ADDR = null;
+function lookup() {
+  if (!P) return;
+  const raw = $('q').value.trim(), res = $('res');
+  if (raw.length < 3) { res.innerHTML = ''; return; }
+  const qt = addrTokens(raw);
+  if (!qt.length) { res.innerHTML = ''; return; }
+  ADDR ||= P.rows.map(r => r[3] ? addrTokens(r[3]) : null);
+  const search = qt => {
+    const found = [];
+    for (let i = 0; i < P.rows.length; i++) {
+      const at = ADDR[i]; if (!at) continue;
+      let exact = 0, ok = true;
+      for (const w of qt) { if (at.includes(w)) exact++; else if (!at.some(a => a.startsWith(w))) { ok = false; break; } }
+      if (ok) found.push([exact + (at[0] === qt[0] ? 1 : 0), P.rows[i]]);
+    }
+    return found;
+  };
+  // a pasted address without commas ("… 104th Way Kirkland WA 98033"): drop trailing words (the city) until it matches
+  let found = search(qt);
+  for (let k = 1; !found.length && k <= 2 && qt.length - k >= 3; k++) found = search(qt.slice(0, -k));
+  // whole-word matches (and a matching house number) first, then in address order
+  found.sort((a, b) => b[0] - a[0] || a[1][3].localeCompare(b[1][3], 'en', {numeric: true}));
+  const hits = found.slice(0, 8).map(f => f[1]);
+  res.innerHTML = hits.length ? '' : '<p class="note">No match in the area covered. Try just the house number and street, e.g. 166th Ave NE.</p>';
+  for (const r of hits) { const b = document.createElement('button'); b.textContent = r[3]; b.onclick = () => pick(r); res.appendChild(b); }
+}
+function addrTable(r) {
+  const nc = P.cols.length, Sn = P.schools;
+  $('addr').innerHTML = ['es', 'ms'].map(lv => {
+    const cd = r[4 + nc + ci('cur_' + lv)], cs = r[4 + ci('cur_' + lv)], lim = LIM[lv]*MI;
+    const rows = SCS.map(sc => { const s = r[4 + ci(sc + '_' + lv)], d = r[4 + nc + ci(sc + '_' + lv)], dd = (d - cd)/MI;
+      // same rule as the map colors (kindOf), so the table and the map always agree
+      const ff = rel(cd, d), c = ['', 'dn', 'up', 'yl'][kindOf(cs, s, cd, d, lv)];
+      return `<tr><td>${sc}</td><td>${esc(Sn[s])}</td><td class="r">${mi(d)}</td><td class="r ${c}">${s === cs ? 'same' : sgn(dd) + ' (' + pctTxt(ff) + ')'}</td></tr>`; }).join('');
+    return `<table><thead><tr><th colspan="2">${lv === 'es' ? 'Elementary' : 'Middle'} (walk limit ${LIM[lv]} mi)</th><th class="r">Walk</th><th class="r">Change</th></tr></thead><tbody><tr><td>Today</td><td>${esc(Sn[cs])}</td><td class="r">${mi(cd)}</td><td></td></tr>${rows}</tbody></table>`;
+  }).join('');
+}
+function info() {
+  const box = $('info');
+  if (!sel) { box.style.display = 'none'; return; }
+  const p = parcelInfo(sel.i), S = P.schools, lim = LIM[st.lv], cls = ['', 'dn', 'up', 'yl'][p.kind];
+  box.innerHTML = `<button class="x" aria-label="Clear address">×</button><b>${esc(sel[3])}</b><br>${LVN[st.lv][0].toUpperCase() + LVN[st.lv].slice(1)} school, Scenario ${st.sc}<br>`
+    + `Today: ${esc(S[p.cs])}, ${mi(p.c)} walk<br>` + (p.cs === p.ns ? 'No change in this scenario' :
+      `Scenario ${st.sc}: ${esc(S[p.ns])}, ${mi(p.n)} walk <span class="${cls}">${sgn(p.d)} (${pctTxt(p.f)})</span>` + (p.kind === 3 ? `<br><span class="yl">Beyond the ${lim}-mile walk limit</span>` : ''))
+    + (RT && ST ? '' : '<br><span class="note">Loading walking routes…</span>');
+  box.style.display = 'block';
+  box.querySelector('.x').onclick = () => { sel = null; $('q').value = ''; $('addr').innerHTML = ''; info(); legend(); draw(); };
+}
+async function pick(r) {
+  sel = r; $('res').innerHTML = ''; $('q').value = r[3];
+  map.setView([r[1], r[0]], 16.25);
+  addrTable(r); info(); legend(); draw();
+  await Promise.all([ST || lazy('streets', 'streets.json', prepStreets), RT || lazy('routes', 'routes.json', prepRoutes)]);
+  info();
+  // fit the routes in view
+  const p = parcelInfo(sel.i), pts = [[r[1], r[0]]];
+  for (const s of [p.cs, p.ns]) { const o = B.schools.find(x => x.name === P.schools[s]); if (o) pts.push([o.lat, o.lon]); }
+  const bb = L.latLngBounds(pts);
+  const sz = map.getSize(), pad = L.point(Math.min(120, sz.x*.12), Math.min(120, sz.y*.12));
+  map.setView(bb.getCenter(), Math.min(16.5, map.getBoundsZoom(bb, false, pad)));
+}
+
+// ---------- state ----------
+function setPressed() {
+  for (const [id, k] of [['segSc', 'sc'], ['segLv', 'lv'], ['segVw', 'vw']]) for (const b of $(id).children) b.setAttribute('aria-pressed', String(b.dataset.v) === String(st[k]));
+}
+function readHash() {
+  const m = /^#scenario-([abc])-(elementary|middle)(-parcels)?$/.exec(location.hash);
+  if (m) { st.sc = m[1].toUpperCase(); st.lv = m[2] === 'middle' ? 'ms' : 'es'; st.vw = m[3] ? 'parcels' : 'arrows'; }
+}
+function update(push) {
+  setPressed();
+  if (push) history.replaceState(null, '', '#scenario-' + st.sc.toLowerCase() + '-' + LVN[st.lv] + (st.vw === 'parcels' ? '-parcels' : ''));
+  if (!P) return;
+  // animate the overview arrows from the previous scenario/school to the new one
+  if (map && cellOut.length && cellKey.endsWith('@' + map.getZoom()) && cellKey.slice(0, 3) !== st.sc + st.lv && map.getZoom() < Z_PARCEL_ARROWS
+      && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+    anim = {prev: new Map(cellOut.map(g => [g.id, look(g.f, g.kind)])), t0: performance.now(), raf: 0};
+  cards(); schools(); legend(); info(); draw();
+}
+for (const [id, k] of [['segSc', 'sc'], ['segLv', 'lv'], ['segVw', 'vw']]) $(id).addEventListener('click', e => {
+  const v = e.target.closest('button')?.dataset.v; if (!v) return; st[k] = v; update(true); });
+$('cards').addEventListener('click', e => { const v = e.target.closest('.cd')?.dataset.v; if (v) { st.sc = v; update(true); } });
+$('q').addEventListener('input', lookup);
+addEventListener('hashchange', () => { readHash(); update(false); });
+function cols() { return {1: css('--blue'), 2: css('--yellow'), 3: css('--red'), gray: css('--gray'), ink: css('--ink'), mute: css('--mute'), map: css('--map'),
+  road: css('--road'), roadcase: css('--roadcase'), major: css('--major'), path: css('--path'), parcel: css('--parcel'), pline: css('--pline')}; }
+
+async function init() {
+  readHash(); setPressed();
+  try {
+    B = await getJSON('basemap.json');
+    P = await getJSON('parcels.json', n => $('load').textContent = 'Loading homes… ' + (n/1048576).toFixed(1) + ' MB');
+  } catch (e) { $('load').textContent = 'Could not load the map data (' + e.message + ').'; return; }
+  LIM = B.walk_limit_mi; COL = cols(); RGB = {1: rgbOf(COL[1]), 2: rgbOf(COL[2]), 3: rgbOf(COL[3]), gray: rgbOf(COL.gray)};
+  PW = new Float64Array(P.rows.length*2);
+  // Distances are rounded to 0.1 mi (as Google Maps reports them) before anything else uses them: the walk-limit
+  // check, the arrows and every number shown. 1.52 mi counts as 1.5 mi, within a 1.5-mile limit. Minimum 0.1 mi.
+  const nc = P.cols.length;
+  P.rows.forEach((r, i) => { r.i = i; PW[2*i] = wx(r[0]); PW[2*i + 1] = wy(r[1]);
+    for (let k = 4 + nc; k < 4 + 2*nc; k++) r[k] = Math.max(1, Math.round(r[k]/MI*10))/10*MI; });
+  map = L.map('map', {preferCanvas: true, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false, zoomSnap: .25, zoomDelta: .5, minZoom: 10, maxZoom: 18.5, attributionControl: false});
+  const sb = L.geoJSON(B.study).getBounds();
+  const fit = () => map.fitBounds(sb, {padding: [12, 12]});
+  // nothing is mapped outside the study area, so don't zoom out past it or pan far away from it
+  const limit = () => { map.setMinZoom(map.getBoundsZoom(sb, false, L.point(24, 24))); map.setMaxBounds(sb.pad(.25)); };
+  fit(); base();
+  map.on('move zoom', draw);
+  map.on('zoomend', () => map.getContainer().classList.toggle('far', map.getZoom() < 12.5));
+  map.getContainer().classList.toggle('far', map.getZoom() < 12.5);
+  map.on('mousemove click', tip);
+  map.on('movestart zoomstart', () => { $('tip').style.display = 'none'; hl = null; });
+  map.on('mouseout', () => { $('tip').style.display = 'none'; if (hl) { hl = null; draw(); } });
+  let fitted = false;
+  const ro = new ResizeObserver(() => { map.invalidateSize(); limit(); if (!fitted) { fitted = true; fit(); } draw(); }); ro.observe(map.getContainer());
+  $('upd').textContent = B.updated;
+  const ud = new Date(B.updated + 'T12:00:00');
+  for (const e of document.querySelectorAll('.upd')) e.textContent = isNaN(ud) ? B.updated : ud.toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'});
+  $('load').remove();
+  update(false);
+}
+init();
+}
+</script>
+</body>
+</html>

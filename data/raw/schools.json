@@ -1,0 +1,345 @@
+{
+ "Einstein ES": {
+  "full": "Albert Einstein Elementary School",
+  "address": "18025 NE 116th St",
+  "lon": -122.098172,
+  "lat": 47.702227,
+  "type": "ES"
+ },
+ "Bell ES": {
+  "full": "Alexander Graham Bell Elementary School",
+  "address": "11212 NE 112th St",
+  "lon": -122.191938,
+  "lat": 47.701397,
+  "type": "ES"
+ },
+ "Franklin ES": {
+  "full": "Benjamin Franklin Elementary School",
+  "address": "12434 NE 60th St",
+  "lon": -122.173309,
+  "lat": 47.662137,
+  "type": "ES"
+ },
+ "Rush ES": {
+  "full": "Benjamin Rush Elementary School",
+  "address": "6101 152nd Ave NE",
+  "lon": -122.13831,
+  "lat": 47.662113,
+  "type": "ES"
+ },
+ "Sandburg ES": {
+  "full": "Carl Sandburg Elementary School",
+  "address": "12801 84th Ave NE",
+  "lon": -122.230444,
+  "lat": 47.715925,
+  "type": "ES"
+ },
+ "McAuliffe ES": {
+  "full": "Christa McAuliffe Elementary School",
+  "address": "23823 NE 22nd St",
+  "lon": -122.020894,
+  "lat": 47.62872,
+  "type": "ES"
+ },
+ "Clara Barton ES": {
+  "full": "Clara Barton Elementary School",
+  "address": "12101 172nd Ave NE",
+  "lon": -122.111918,
+  "lat": 47.708407,
+  "type": "ES"
+ },
+ "Eastlake HS": {
+  "full": "Eastlake High School",
+  "address": "400 228th Ave NE",
+  "lon": -122.030803,
+  "lat": 47.613401,
+  "type": "HS"
+ },
+ "Blackwell ES": {
+  "full": "Elizabeth Blackwell Elementary School",
+  "address": "3225 205th Pl NE",
+  "lon": -122.067037,
+  "lat": 47.638733,
+  "type": "ES"
+ },
+ "Ella Baker ES": {
+  "full": "Ella Baker Elementary School",
+  "address": "9595 Eastridge Dr NE",
+  "lon": -122.011062,
+  "lat": 47.683861,
+  "type": "ES"
+ },
+ "Dickinson ES": {
+  "full": "Emily Dickinson Elementary School",
+  "address": "7040 208th Ave NE",
+  "lon": -122.059925,
+  "lat": 47.669998,
+  "type": "ES"
+ },
+ "Evergreen MS": {
+  "full": "Evergreen Middle School",
+  "address": "6900 208th Ave NE",
+  "lon": -122.06051,
+  "lat": 47.668138,
+  "type": "MS"
+ },
+ "Finn Hill MS": {
+  "full": "Finn Hill Middle School",
+  "address": "8040 NE 132nd St",
+  "lon": -122.23125,
+  "lat": 47.720042,
+  "type": "MS"
+ },
+ "Keller ES": {
+  "full": "Helen Keller Elementary School",
+  "address": "13820 108th Ave NE",
+  "lon": -122.195691,
+  "lat": 47.724812,
+  "type": "ES"
+ },
+ "Thoreau ES": {
+  "full": "Henry David Thoreau Elementary School",
+  "address": "8224 NE 138th St",
+  "lon": -122.230925,
+  "lat": 47.724721,
+  "type": "ES"
+ },
+ "Mann ES": {
+  "full": "Horace Mann Elementary School",
+  "address": "17001 NE 104th St",
+  "lon": -122.113198,
+  "lat": 47.691731,
+  "type": "ES"
+ },
+ "Inglewood MS": {
+  "full": "Inglewood Middle School",
+  "address": "24120 NE 8th St",
+  "lon": -122.017263,
+  "lat": 47.61867,
+  "type": "MS"
+ },
+ "International Community School": {
+  "full": "International Community School",
+  "address": "11133 NE 65th St",
+  "lon": -122.191117,
+  "lat": 47.663802,
+  "type": "Other"
+ },
+ "Audubon ES": {
+  "full": "John James Audubon Elementary School",
+  "address": "3045 180th Ave NE",
+  "lon": -122.101523,
+  "lat": 47.637353,
+  "type": "ES"
+ },
+ "Muir ES": {
+  "full": "John Muir Elementary School",
+  "address": "14012 132nd Ave NE",
+  "lon": -122.163377,
+  "lat": 47.726866,
+  "type": "ES"
+ },
+ "Juanita ES": {
+  "full": "Juanita Elementary School",
+  "address": "9635 NE 132nd St",
+  "lon": -122.209534,
+  "lat": 47.71797,
+  "type": "ES"
+ },
+ "Juanita HS": {
+  "full": "Juanita High School",
+  "address": "10601 NE 132nd St",
+  "lon": -122.198624,
+  "lat": 47.715496,
+  "type": "HS"
+ },
+ "Kamiakin MS": {
+  "full": "Kamiakin Middle School",
+  "address": "14111 132nd Ave NE",
+  "lon": -122.164941,
+  "lat": 47.727303,
+  "type": "MS"
+ },
+ "Kirkland MS": {
+  "full": "Kirkland Middle School",
+  "address": "430 18th Ave",
+  "lon": -122.20103,
+  "lat": 47.690055,
+  "type": "MS"
+ },
+ "Lake Washington HS": {
+  "full": "Lake Washington High School",
+  "address": "12033 NE 80th St",
+  "lon": -122.180867,
+  "lat": 47.673424,
+  "type": "HS"
+ },
+ "Lakeview ES": {
+  "full": "Lakeview Elementary School",
+  "address": "10400 NE 68th St",
+  "lon": -122.20017,
+  "lat": 47.667245,
+  "type": "ES"
+ },
+ "Wilder ES": {
+  "full": "Laura Ingalls Wilder Elementary School",
+  "address": "22130 NE 133rd St",
+  "lon": -122.041787,
+  "lat": 47.719514,
+  "type": "ES"
+ },
+ "Alcott ES": {
+  "full": "Louisa May Alcott Elementary School",
+  "address": "4213 228th Ave NE",
+  "lon": -122.037559,
+  "lat": 47.646723,
+  "type": "ES"
+ },
+ "Mead ES": {
+  "full": "Margaret Mead Elementary School",
+  "address": "1725 216th Ave NE",
+  "lon": -122.05307,
+  "lat": 47.625596,
+  "type": "ES"
+ },
+ "Twain ES": {
+  "full": "Mark Twain Elementary School",
+  "address": "9525 130th Ave NE",
+  "lon": -122.169228,
+  "lat": 47.686876,
+  "type": "ES"
+ },
+ "Rockwell ES": {
+  "full": "Norman Rockwell Elementary School",
+  "address": "11125 162nd Ave NE",
+  "lon": -122.124652,
+  "lat": 47.699353,
+  "type": "ES"
+ },
+ "Kirk ES": {
+  "full": "Peter Kirk Elementary School",
+  "address": "1312 6th St",
+  "lon": -122.19595,
+  "lat": 47.686039,
+  "type": "ES"
+ },
+ "Carson ES": {
+  "full": "Rachel Carson Elementary School",
+  "address": "1035 244th Ave NE",
+  "lon": -122.015398,
+  "lat": 47.61957,
+  "type": "ES"
+ },
+ "Redmond ES": {
+  "full": "Redmond Elementary School",
+  "address": "16800 NE 80th St",
+  "lon": -122.116487,
+  "lat": 47.67544,
+  "type": "ES"
+ },
+ "Redmond HS": {
+  "full": "Redmond High School",
+  "address": "17272 NE 104th St",
+  "lon": -122.106417,
+  "lat": 47.694921,
+  "type": "HS"
+ },
+ "Redmond MS": {
+  "full": "Redmond Middle School",
+  "address": "10055 166th Ave NE",
+  "lon": -122.119788,
+  "lat": 47.6917,
+  "type": "MS"
+ },
+ "Frost ES": {
+  "full": "Robert Frost Elementary School",
+  "address": "11801 NE 140th St",
+  "lon": -122.183368,
+  "lat": 47.724852,
+  "type": "ES"
+ },
+ "Rosa Parks ES": {
+  "full": "Rosa Parks Elementary School",
+  "address": "22845 NE Cedar Park Cres",
+  "lon": -122.035302,
+  "lat": 47.684932,
+  "type": "ES"
+ },
+ "Rose Hill ES": {
+  "full": "Rose Hill Elementary School",
+  "address": "8110 128th Ave NE",
+  "lon": -122.167214,
+  "lat": 47.676097,
+  "type": "ES"
+ },
+ "Rose Hill MS": {
+  "full": "Rose Hill Middle School",
+  "address": "13505 NE 75th St",
+  "lon": -122.159711,
+  "lat": 47.669404,
+  "type": "MS"
+ },
+ "Smith ES": {
+  "full": "Samantha Smith Elementary School",
+  "address": "23305 NE 14th St",
+  "lon": -122.027296,
+  "lat": 47.620811,
+  "type": "ES"
+ },
+ "Stella Schola MS": {
+  "full": "Stella Schola Middle School",
+  "address": "13505 NE 75th St",
+  "lon": -122.159711,
+  "lat": 47.669404,
+  "type": "Other"
+ },
+ "Tesla STEM HS": {
+  "full": "Tesla STEM High School",
+  "address": "4301 228th Ave NE",
+  "lon": -122.037759,
+  "lat": 47.648684,
+  "type": "Other"
+ },
+ "Timberline MS": {
+  "full": "Timberline Middle School",
+  "address": "12101 172nd Ave NE",
+  "lon": -122.03147,
+  "lat": 47.687914,
+  "type": "MS"
+ },
+ "Environmental & Adventure School": {
+  "full": null,
+  "address": "8040 NE 132nd St, Kirkland, Washington, 98034",
+  "lon": -122.231253,
+  "lat": 47.720041,
+  "type": "Other"
+ },
+ "Northstar MS": {
+  "full": null,
+  "address": "10903 NE 53rd St, Kirkland, Washington, 98033",
+  "lon": -122.195554,
+  "lat": 47.655296,
+  "type": "Other"
+ },
+ "Renaissance School of Art & Reasoning": {
+  "full": null,
+  "address": "400 228th Ave NE, Sammamish, Washington, 98074",
+  "lon": -122.032131,
+  "lat": 47.613916,
+  "type": "Other"
+ },
+ "Discovery Community School": {
+  "full": null,
+  "address": "12801 84th Ave NE, Kirkland, Washington, 98034",
+  "lon": -122.230961,
+  "lat": 47.716472,
+  "type": "Other"
+ },
+ "Emerson K-12": {
+  "full": "Emerson K-12",
+  "address": "10903 NE 53rd St",
+  "lon": -122.195554,
+  "lat": 47.655296,
+  "type": "Other"
+ }
+}

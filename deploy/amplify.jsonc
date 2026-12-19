@@ -1,0 +1,7 @@
+{
+  "name": "redmond-school-shifts",
+  "env": {
+    "production": {},
+    "preview": {}
+  }
+}

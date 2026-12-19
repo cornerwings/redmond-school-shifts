@@ -1,0 +1,14 @@
+# Environment
+.venv/
+__pycache__/
+*.pyc
+
+# Large or regenerable data (re-create with src/fetch_parcels.py and src/compute.py)
+data/work/
+data/raw/kc_assessor/
+data/raw/*.pdf
+src/cache/
+
+# Deploy copy of out/web (cp out/web/* deploy/public/ before deploying)
+deploy/public/
+deploy/.amplify/

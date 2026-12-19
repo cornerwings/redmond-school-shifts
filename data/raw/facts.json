@@ -1,0 +1,1620 @@
+{
+ "updated": "2026-12-05",
+ "sourceNote": "District draft scenarios published December 2026 (documents dated Nov 25 to Dec 2, 2026).",
+ "feeders": {
+  "A": {
+   "Kirk ES": [
+    "Kirkland MS",
+    "Lake Washington HS"
+   ],
+   "Lakeview ES": [
+    "Kirkland MS",
+    "Lake Washington HS"
+   ],
+   "Twain ES": [
+    "Kirkland MS",
+    "Lake Washington HS"
+   ],
+   "Audubon ES": [
+    "Rose Hill MS",
+    "Lake Washington HS"
+   ],
+   "Franklin ES": [
+    "Rose Hill MS",
+    "Lake Washington HS"
+   ],
+   "Rose Hill ES": [
+    "Rose Hill MS",
+    "Lake Washington HS"
+   ],
+   "Rush ES": [
+    "Rose Hill MS",
+    "Lake Washington HS"
+   ],
+   "Bell ES": [
+    "Finn Hill MS",
+    "Juanita HS"
+   ],
+   "Juanita ES": [
+    "Finn Hill MS",
+    "Juanita HS"
+   ],
+   "Sandburg ES": [
+    "Finn Hill MS",
+    "Juanita HS"
+   ],
+   "Thoreau ES": [
+    "Finn Hill MS",
+    "Juanita HS"
+   ],
+   "Frost ES": [
+    "Kamiakin MS",
+    "Juanita HS"
+   ],
+   "Keller ES": [
+    "Kamiakin MS",
+    "Juanita HS"
+   ],
+   "Muir ES": [
+    "Kamiakin MS",
+    "Juanita HS"
+   ],
+   "Mann ES": [
+    "Redmond MS",
+    "Redmond HS"
+   ],
+   "Rockwell ES": [
+    "Redmond MS",
+    "Redmond HS"
+   ],
+   "Redmond ES": [
+    "Redmond MS",
+    "Redmond HS"
+   ],
+   "Clara Barton ES": [
+    "Timberline MS",
+    "Redmond HS"
+   ],
+   "Ella Baker ES": [
+    "Timberline MS",
+    "Redmond HS"
+   ],
+   "Rosa Parks ES": [
+    "Timberline MS",
+    "Redmond HS"
+   ],
+   "Alcott ES": [
+    "Evergreen MS",
+    "Eastlake HS"
+   ],
+   "Blackwell ES": [
+    "Evergreen MS",
+    "Eastlake HS"
+   ],
+   "Carson ES": [
+    "Inglewood MS",
+    "Eastlake HS"
+   ],
+   "Mead ES": [
+    "Inglewood MS",
+    "Eastlake HS"
+   ],
+   "McAuliffe/Smith ES": [
+    "Inglewood MS",
+    "Eastlake HS"
+   ]
+  },
+  "B": {
+   "Kirk ES": [
+    "Kirkland MS",
+    "Lake Washington HS"
+   ],
+   "Lakeview ES": [
+    "Kirkland MS",
+    "Lake Washington HS"
+   ],
+   "Twain ES": [
+    "Kirkland MS",
+    "Lake Washington HS"
+   ],
+   "Audubon ES": [
+    "Rose Hill MS",
+    "Lake Washington HS"
+   ],
+   "Franklin ES": [
+    "Rose Hill MS",
+    "Lake Washington HS"
+   ],
+   "Rose Hill ES": [
+    "Rose Hill MS",
+    "Lake Washington HS"
+   ],
+   "Rush ES": [
+    "Rose Hill MS",
+    "Lake Washington HS"
+   ],
+   "Bell ES": [
+    "Finn Hill MS",
+    "Juanita HS"
+   ],
+   "Juanita ES": [
+    "Finn Hill MS",
+    "Juanita HS"
+   ],
+   "Sandburg ES": [
+    "Finn Hill MS",
+    "Juanita HS"
+   ],
+   "Thoreau ES": [
+    "Finn Hill MS",
+    "Juanita HS"
+   ],
+   "Frost ES": [
+    "Kamiakin MS",
+    "Juanita HS"
+   ],
+   "Muir ES": [
+    "Kamiakin MS",
+    "Juanita HS"
+   ],
+   "Clara Barton ES": [
+    "Redmond MS",
+    "Redmond HS"
+   ],
+   "Einstein ES": [
+    "Redmond MS",
+    "Redmond HS"
+   ],
+   "Rockwell ES": [
+    "Redmond MS",
+    "Redmond HS"
+   ],
+   "Redmond ES": [
+    "Redmond MS",
+    "Redmond HS"
+   ],
+   "Ella Baker ES": [
+    "Timberline MS",
+    "Redmond HS"
+   ],
+   "Rosa Parks ES": [
+    "Timberline MS",
+    "Redmond HS"
+   ],
+   "Alcott ES": [
+    "Evergreen MS",
+    "Eastlake HS"
+   ],
+   "Blackwell ES": [
+    "Inglewood MS",
+    "Eastlake HS"
+   ],
+   "Carson ES": [
+    "Inglewood MS",
+    "Eastlake HS"
+   ],
+   "Mead ES": [
+    "Inglewood MS",
+    "Eastlake HS"
+   ],
+   "McAuliffe/Smith ES": [
+    "Inglewood MS",
+    "Eastlake HS"
+   ]
+  },
+  "C": {
+   "Kirk ES": [
+    "Kirkland MS",
+    "Lake Washington HS"
+   ],
+   "Lakeview ES": [
+    "Kirkland MS",
+    "Lake Washington HS"
+   ],
+   "Twain ES": [
+    "Kirkland MS",
+    "Lake Washington HS"
+   ],
+   "Audubon ES": [
+    "Rose Hill MS",
+    "Lake Washington HS"
+   ],
+   "Franklin ES": [
+    "Rose Hill MS",
+    "Lake Washington HS"
+   ],
+   "Rose Hill ES": [
+    "Rose Hill MS",
+    "Lake Washington HS"
+   ],
+   "Rush ES": [
+    "Rose Hill MS",
+    "Lake Washington HS"
+   ],
+   "Bell ES": [
+    "Finn Hill MS",
+    "Juanita HS"
+   ],
+   "Sandburg ES": [
+    "Finn Hill MS",
+    "Juanita HS"
+   ],
+   "Thoreau ES": [
+    "Finn Hill MS",
+    "Juanita HS"
+   ],
+   "Frost ES": [
+    "Kamiakin MS",
+    "Juanita HS"
+   ],
+   "Keller ES": [
+    "Kamiakin MS",
+    "Juanita HS"
+   ],
+   "Muir ES": [
+    "Kamiakin MS",
+    "Juanita HS"
+   ],
+   "Clara Barton ES": [
+    "Redmond MS",
+    "Redmond HS"
+   ],
+   "Rockwell ES": [
+    "Redmond MS",
+    "Redmond HS"
+   ],
+   "Redmond ES": [
+    "Redmond MS",
+    "Redmond HS"
+   ],
+   "Ella Baker ES": [
+    "Timberline MS",
+    "Redmond HS"
+   ],
+   "Rosa Parks ES": [
+    "Timberline MS",
+    "Redmond HS"
+   ],
+   "Wilder ES": [
+    "Timberline MS",
+    "Redmond HS"
+   ],
+   "Alcott ES": [
+    "Evergreen MS",
+    "Eastlake HS"
+   ],
+   "Dickinson ES": [
+    "Evergreen MS",
+    "Eastlake HS"
+   ],
+   "Carson ES": [
+    "Inglewood MS",
+    "Eastlake HS"
+   ],
+   "Mead ES": [
+    "Inglewood MS",
+    "Eastlake HS"
+   ],
+   "McAuliffe/Smith ES": [
+    "Inglewood MS",
+    "Eastlake HS"
+   ]
+  }
+ },
+ "closures": {
+  "A": {
+   "Einstein ES": "close",
+   "Wilder ES": "close",
+   "Dickinson ES": "close"
+  },
+  "B": {
+   "Keller ES": "close and become a preschool center",
+   "Mann ES": "close",
+   "Wilder ES": "close",
+   "Dickinson ES": "close"
+  },
+  "C": {
+   "Juanita ES": "close and become a preschool center",
+   "Mann ES": "close",
+   "Einstein ES": "close",
+   "Blackwell ES": "close"
+  }
+ },
+ "consolidation": {
+  "schools": [
+   "McAuliffe ES",
+   "Smith ES"
+  ],
+  "into": "McAuliffe/Smith ES",
+  "text": "McAuliffe ES and Smith ES would combine into one school in every scenario. The district lists three options and has not chosen: close Smith and rebuild McAuliffe, close McAuliffe and rebuild Smith, or rebuild at either site with a new name. So this tool cannot tell you which building your child would attend. Portables would be used until the new school is built."
+ },
+ "notes": {
+  "all": {
+   "Kirkland MS": [
+    {
+     "kind": "choice",
+     "text": "Northstar Middle School (a choice school) moves onto the Kirkland MS campus by 2030. The district's table shows Kirkland MS capacity going from 859 to 775 in 2030-31."
+    }
+   ]
+  },
+  "A": {
+   "Franklin ES": [
+    {
+     "kind": "program",
+     "text": "The Quest program stays at Franklin ES."
+    }
+   ],
+   "Thoreau ES": [
+    {
+     "kind": "program",
+     "text": "The Quest program stays at Thoreau ES. The district's description of today calls this program \"sunsetting\" and does not explain what that means. Four preschool classrooms move from Keller ES to Thoreau ES."
+    }
+   ],
+   "Keller ES": [
+    {
+     "kind": "program",
+     "text": "Keller's four preschool classrooms move to Thoreau ES."
+    }
+   ],
+   "Sandburg ES": [
+    {
+     "kind": "choice",
+     "text": "Discovery Community School (a choice school) is located at Sandburg ES."
+    }
+   ],
+   "Rockwell ES": [
+    {
+     "kind": "program",
+     "text": "A Quest program is placed at Rockwell ES."
+    }
+   ],
+   "Rosa Parks ES": [
+    {
+     "kind": "program",
+     "text": "A Quest program is placed at Rosa Parks ES."
+    }
+   ],
+   "Ella Baker ES": [
+    {
+     "kind": "program",
+     "text": "Two preschool classrooms are placed at Ella Baker ES."
+    }
+   ],
+   "Clara Barton ES": [
+    {
+     "kind": "program",
+     "topic": "dual",
+     "text": "The Dual Language program would move from Einstein ES to Clara Barton ES."
+    }
+   ],
+   "McAuliffe/Smith ES": [
+    {
+     "kind": "program",
+     "text": "A Quest program is placed at the combined McAuliffe/Smith school."
+    }
+   ],
+   "Carson ES": [
+    {
+     "kind": "program",
+     "text": "Preschool stays at Carson ES."
+    }
+   ],
+   "Alcott ES": [
+    {
+     "kind": "choice",
+     "text": "Explorer Community School (a choice school) moves to Alcott ES."
+    },
+    {
+     "kind": "program",
+     "text": "Quest is at Alcott ES today. This scenario's description lists Quest at the combined McAuliffe/Smith school and does not mention Alcott. Ask the district what that means for Alcott."
+    }
+   ],
+   "Evergreen MS": [
+    {
+     "kind": "choice",
+     "text": "Renaissance Middle School (a choice school) moves to Evergreen MS."
+    }
+   ],
+   "Einstein ES": [
+    {
+     "kind": "program",
+     "text": "The Dual Language program, at Einstein ES today, would move to Clara Barton ES.",
+     "topic": "dual"
+    }
+   ],
+   "Wilder ES": [
+    {
+     "kind": "program",
+     "text": "Wilder ES has preschool classrooms today. This scenario lists preschool at Ella Baker ES (2 classrooms) and \"ORSH\" (1), which appears to be the Old Redmond Schoolhouse."
+    }
+   ],
+   "Dickinson ES": [
+    {
+     "kind": "choice",
+     "text": "Explorer Community School, at the Dickinson site today, would move to Alcott ES."
+    }
+   ],
+   "Mann ES": [
+    {
+     "kind": "program",
+     "text": "Quest is at Mann ES today. This scenario lists Quest at Rockwell ES and Rosa Parks ES. The description does not list Quest at Mann."
+    }
+   ]
+  },
+  "B": {
+   "Twain ES": [
+    {
+     "kind": "program",
+     "text": "This scenario lists Quest at Twain ES. Quest is at Franklin ES today, and the description does not say whether that program would move here."
+    }
+   ],
+   "Franklin ES": [
+    {
+     "kind": "program",
+     "text": "Quest is at Franklin ES today. This scenario lists Quest at Twain ES. The description does not say whether Franklin's program would move, end or continue."
+    }
+   ],
+   "Juanita ES": [
+    {
+     "kind": "program",
+     "text": "A Quest program is placed at Juanita ES."
+    }
+   ],
+   "Bell ES": [
+    {
+     "kind": "choice",
+     "text": "Discovery Community School (a choice school) moves to Bell ES."
+    }
+   ],
+   "Clara Barton ES": [
+    {
+     "kind": "program",
+     "text": "A Quest program is placed at Clara Barton ES."
+    },
+    {
+     "kind": "choice",
+     "text": "Explorer Community School (a choice school) moves to Clara Barton ES."
+    }
+   ],
+   "Rosa Parks ES": [
+    {
+     "kind": "program",
+     "text": "A Quest program is placed at Rosa Parks ES."
+    }
+   ],
+   "Timberline MS": [
+    {
+     "kind": "choice",
+     "text": "Renaissance Middle School (a choice school) moves to Timberline MS by 2030."
+    }
+   ],
+   "McAuliffe/Smith ES": [
+    {
+     "kind": "program",
+     "text": "A Quest program is placed at the combined McAuliffe/Smith school."
+    }
+   ],
+   "Carson ES": [
+    {
+     "kind": "program",
+     "text": "Preschool stays at Carson ES."
+    }
+   ],
+   "Mann ES": [
+    {
+     "kind": "program",
+     "text": "Quest is at Mann ES today. This scenario lists Quest at Clara Barton ES and Rosa Parks ES."
+    }
+   ],
+   "Dickinson ES": [
+    {
+     "kind": "choice",
+     "text": "Explorer Community School, at the Dickinson site today, would move to Clara Barton ES."
+    }
+   ],
+   "Thoreau ES": [
+    {
+     "kind": "program",
+     "text": "Quest is at Thoreau ES today. This scenario lists Quest at Juanita ES. The district's description of today calls Thoreau's Quest program \"sunsetting\"."
+    }
+   ],
+   "Keller ES": [
+    {
+     "kind": "program",
+     "text": "Keller ES would become a preschool center."
+    }
+   ],
+   "Alcott ES": [
+    {
+     "kind": "program",
+     "text": "Quest is at Alcott ES today. This scenario's description lists Quest at the combined McAuliffe/Smith school and does not mention Alcott. Ask the district what that means for Alcott."
+    }
+   ],
+   "Wilder ES": [
+    {
+     "kind": "program",
+     "text": "Wilder ES has three preschool classrooms today. This scenario lists Wilder ES as closing, and its description does not say where they would go."
+    }
+   ],
+   "Einstein ES": [
+    {
+     "kind": "program",
+     "text": "Dual Language is at Einstein ES today. This scenario's description does not mention it.",
+     "topic": "dual"
+    }
+   ]
+  },
+  "C": {
+   "Franklin ES": [
+    {
+     "kind": "program",
+     "text": "The Quest program stays at Franklin ES."
+    }
+   ],
+   "Thoreau ES": [
+    {
+     "kind": "program",
+     "text": "The Quest program stays at Thoreau ES. The district's description of today calls this program \"sunsetting\" and does not explain what that means."
+    }
+   ],
+   "Bell ES": [
+    {
+     "kind": "choice",
+     "text": "Discovery Community School (a choice school) moves to Bell ES."
+    }
+   ],
+   "Clara Barton ES": [
+    {
+     "kind": "program",
+     "text": "A Quest program is placed at Clara Barton ES."
+    },
+    {
+     "kind": "program",
+     "topic": "dual",
+     "text": "The Dual Language program would move from Einstein ES to Clara Barton ES."
+    }
+   ],
+   "Ella Baker ES": [
+    {
+     "kind": "program",
+     "text": "A Quest program and two preschool classrooms are placed at Ella Baker ES."
+    }
+   ],
+   "Timberline MS": [
+    {
+     "kind": "choice",
+     "text": "Renaissance Middle School (a choice school) moves to Timberline MS by 2030."
+    }
+   ],
+   "McAuliffe/Smith ES": [
+    {
+     "kind": "program",
+     "text": "A Quest program is placed at the combined McAuliffe/Smith school."
+    }
+   ],
+   "Carson ES": [
+    {
+     "kind": "program",
+     "text": "Preschool stays at Carson ES."
+    }
+   ],
+   "Dickinson ES": [
+    {
+     "kind": "choice",
+     "text": "Explorer Community School (a choice school) stays at Dickinson ES."
+    }
+   ],
+   "Evergreen MS": [
+    {
+     "kind": "program",
+     "text": "A middle school Quest program is placed at Evergreen MS."
+    }
+   ],
+   "Inglewood MS": [
+    {
+     "kind": "program",
+     "text": "A middle school Quest program is placed at Inglewood MS."
+    }
+   ],
+   "Mann ES": [
+    {
+     "kind": "program",
+     "text": "Quest is at Mann ES today. This scenario lists Quest at Clara Barton ES and Ella Baker ES."
+    }
+   ],
+   "Einstein ES": [
+    {
+     "kind": "program",
+     "text": "The Dual Language program, at Einstein ES today, would move to Clara Barton ES.",
+     "topic": "dual"
+    }
+   ],
+   "Wilder ES": [
+    {
+     "kind": "program",
+     "text": "Wilder ES has preschool classrooms today. This scenario lists preschool at Ella Baker ES (2 classrooms) and \"ORSH\" (1), which appears to be the Old Redmond Schoolhouse."
+    }
+   ],
+   "Juanita ES": [
+    {
+     "kind": "program",
+     "text": "Juanita ES would become a preschool center."
+    }
+   ],
+   "Blackwell ES": [
+    {
+     "kind": "program",
+     "text": "The district calls Quest at Blackwell ES \"sunsetting\". This scenario lists Quest at the combined McAuliffe/Smith school."
+    }
+   ],
+   "Alcott ES": [
+    {
+     "kind": "program",
+     "text": "Quest is at Alcott ES today. This scenario's description lists Quest at the combined McAuliffe/Smith school and does not mention Alcott. Ask the district what that means for Alcott."
+    }
+   ]
+  }
+ },
+ "links": {
+  "page": "https://www.lwsd.org/realignment/december-2026-open-house-scenarios",
+  "maps": {
+   "Lake Washington HS": {
+    "A": "https://resources.finalsite.net/images/v1796243273/lwsdorg/ycsp8ksalnbvulrbktnq/LWAreaScenarioAMap.pdf",
+    "B": "https://resources.finalsite.net/images/v1796243294/lwsdorg/alziosphul0q1qz2lgv7/LWAreaScenarioBMap.pdf",
+    "C": "https://resources.finalsite.net/images/v1796243309/lwsdorg/bbnhpgqhek4qiygvzby1/LWAreaScenarioCMap.pdf"
+   },
+   "Juanita HS": {
+    "A": "https://resources.finalsite.net/images/v1796242257/lwsdorg/ccdnv2vtiqt5wmhbcljv/JuanitaAreaScenarioAMap.pdf",
+    "B": "https://resources.finalsite.net/images/v1796242536/lwsdorg/dp66wzvusots05nftwp4/JuanitaAreaScenarioBMap.pdf",
+    "C": "https://resources.finalsite.net/images/v1796242624/lwsdorg/gyjle2caqpvllx5wkqnv/JuanitaAreaScenarioCMap.pdf"
+   },
+   "Redmond HS": {
+    "A": "https://resources.finalsite.net/images/v1796170100/lwsdorg/xx6lfavfnhpeftmrh95t/EastRedAreaScenarioAMap.pdf",
+    "B": "https://resources.finalsite.net/images/v1796170606/lwsdorg/trmr9qwbbjycrp8n3gfs/EastRedAreaScenarioBMap.pdf",
+    "C": "https://resources.finalsite.net/images/v1796170714/lwsdorg/aygtnfi8uxtl6oqzkxv8/EastRedAreaScenarioCMap.pdf"
+   },
+   "Eastlake HS": {
+    "A": "https://resources.finalsite.net/images/v1796170100/lwsdorg/xx6lfavfnhpeftmrh95t/EastRedAreaScenarioAMap.pdf",
+    "B": "https://resources.finalsite.net/images/v1796170606/lwsdorg/trmr9qwbbjycrp8n3gfs/EastRedAreaScenarioBMap.pdf",
+    "C": "https://resources.finalsite.net/images/v1796170714/lwsdorg/aygtnfi8uxtl6oqzkxv8/EastRedAreaScenarioCMap.pdf"
+   }
+  },
+  "descriptions": {
+   "Lake Washington HS": {
+    "A": "https://resources.finalsite.net/images/v1796406248/lwsdorg/slbi8o2te5v4eg5ulvrb/LWAreaDescriptionofScenarioA.pdf",
+    "B": "https://resources.finalsite.net/images/v1796406269/lwsdorg/cxgzi4331ikywuah26nm/LWAreaDescriptionofScenarioB.pdf",
+    "C": "https://resources.finalsite.net/images/v1796406290/lwsdorg/ieuyafofqeterkppcqvc/LWAreaDescriptionofScenarioC.pdf"
+   },
+   "Juanita HS": {
+    "A": "https://resources.finalsite.net/images/v1796406319/lwsdorg/cvprqg3n82ohm7i4cgnc/JuanitaAreaDescriptionofScenarioA.pdf",
+    "B": "https://resources.finalsite.net/images/v1796406333/lwsdorg/miiq3v0w39meokcfvyle/JuanitaAreaDescriptionofScenarioB.pdf",
+    "C": "https://resources.finalsite.net/images/v1796406349/lwsdorg/oakybnv4m8njktzctsm5/JuanitaAreaDescriptionofScenarioC.pdf"
+   },
+   "Redmond HS": {
+    "A": "https://resources.finalsite.net/images/v1796406187/lwsdorg/b5wiz5yrmd3t8tpevs8l/RedmondAreaDescriptionofScenarioA.pdf",
+    "B": "https://resources.finalsite.net/images/v1796406203/lwsdorg/qrlr8aycxtgtgafpxvpr/RedmondAreaDescriptionofScenarioB.pdf",
+    "C": "https://resources.finalsite.net/images/v1796406223/lwsdorg/kotz8budzxhahx97hazx/RedmondAreaDescriptionofScenarioC.pdf"
+   },
+   "Eastlake HS": {
+    "A": "https://resources.finalsite.net/images/v1796406400/lwsdorg/fp2o64ygq1afepn6fkil/EastlakeAreaDescriptionofScenarioA.pdf",
+    "B": "https://resources.finalsite.net/images/v1796406370/lwsdorg/urtfshcqojnsmewrzvmr/EastlakeAreaDescriptionofScenarioB.pdf",
+    "C": "https://resources.finalsite.net/images/v1796406383/lwsdorg/ojvsjzuije1qer3iznbx/EastlakeAreaDescriptionofScenarioC.pdf"
+   }
+  }
+ },
+ "always": [
+  {
+   "kind": "info",
+   "text": "Nothing is decided. These are drafts. The district says it has not decided which schools will close, or if any will. Revised scenarios are expected in January 2027."
+  },
+  {
+   "kind": "info",
+   "text": "This tool shows the school assigned to your address. It cannot tell you whether a child who is already enrolled could stay at their current school. The district's FAQ does not give rules for current students or siblings yet."
+  },
+  {
+   "kind": "info",
+   "text": "Capacity percentages are the district's projections. The district says portables are not included in its capacity numbers, so a school shown at or over 100% may be using portables."
+  },
+  {
+   "kind": "info",
+   "text": "Choice schools and programs do not follow the boundary lines this tool checks. If your child is in Quest, Dual Language, preschool, or a choice school such as Discovery, Explorer, Northstar or Renaissance, see the choice schools and programs page on this site, or read the district's scenario description."
+  }
+ ],
+ "moves": {
+  "A": [
+   {
+    "to": "Audubon ES",
+    "from": [
+     {
+      "school": "Redmond ES",
+      "text": "area east of 158th Ave NE, south of NE 51st Place and west of West Lake Sammamish Parkway"
+     }
+    ],
+    "students": 19
+   },
+   {
+    "to": "Franklin ES",
+    "from": [
+     {
+      "school": "Rush ES",
+      "text": "area between 148th Ave NE and 153rd Ave NE and north of Old Redmond Road"
+     }
+    ],
+    "students": 37
+   },
+   {
+    "to": "Rose Hill ES",
+    "from": [
+     {
+      "school": "Rush ES",
+      "text": "area south of Willows Rd and NE 152nd (the Knoll Apartments)"
+     }
+    ],
+    "students": 10
+   },
+   {
+    "to": "Rush ES",
+    "from": [
+     {
+      "school": "Audubon ES",
+      "text": "Avalon Apartments 15602 NE 40th St, Redmond"
+     }
+    ],
+    "students": 21
+   },
+   {
+    "to": "Twain ES",
+    "from": [
+     {
+      "school": "Rose Hill ES",
+      "text": "area north of NE 90th St and east of 132nd Ave NE"
+     }
+    ],
+    "students": 41
+   },
+   {
+    "to": "Rockwell ES",
+    "from": [
+     {
+      "school": "Clara Barton ES",
+      "text": "area west of Woodinville Redmond Road"
+     },
+     {
+      "school": "Einstein ES",
+      "text": "area south of NE 116th and west of 176th Ave NE"
+     },
+     {
+      "school": "Redmond ES",
+      "text": "area north of NE 85th and west of 164th Ave NE"
+     },
+     {
+      "school": "Rose Hill ES",
+      "text": "area north of NE 116th and west of 136th Ave NE"
+     }
+    ],
+    "students": 116,
+    "partials": [
+     {
+      "from": [
+       "Rose Hill ES"
+      ],
+      "students": 14
+     }
+    ]
+   },
+   {
+    "to": "Juanita ES",
+    "from": [
+     {
+      "school": "Thoreau ES",
+      "text": "area west of 90th Ave NE and south of NE 145th St"
+     }
+    ],
+    "students": 34
+   },
+   {
+    "to": "Keller ES",
+    "from": [
+     {
+      "school": "Bell ES",
+      "text": "area south of NE 126th St"
+     },
+     {
+      "school": "Frost ES",
+      "text": "area south of NE 132nd St and west of I-405"
+     }
+    ],
+    "students": 62
+   },
+   {
+    "to": "Muir ES",
+    "from": [
+     {
+      "school": "Frost ES",
+      "text": "area south of NE 124th St"
+     }
+    ],
+    "students": 33
+   },
+   {
+    "to": "Sandburg ES",
+    "from": [
+     {
+      "school": "Thoreau ES",
+      "text": "area west of 87th Ave NE and south of NE 137 St"
+     },
+     {
+      "school": "Juanita ES",
+      "text": "area south of NE 124th St and 93rd Lane NE, including NE 10th PL"
+     }
+    ],
+    "students": 18
+   },
+   {
+    "to": "Clara Barton ES",
+    "from": [
+     {
+      "school": "Einstein ES",
+      "text": "area west of Avondale and east of 176th Ave NE"
+     },
+     {
+      "school": "Wilder ES",
+      "text": "area west of Avondale Road NE"
+     },
+     {
+      "school": "Mann ES",
+      "text": "area east of 172nd Ave NE and north of NE 104th and area east of NE 181st St and south of NE 104th"
+     }
+    ],
+    "students": 175
+   },
+   {
+    "to": "Mann ES",
+    "from": [
+     {
+      "school": "Einstein ES",
+      "text": "area west of Avondale Road between NE 84th St and 179th Pl NE"
+     },
+     {
+      "school": "Redmond ES",
+      "text": "area east of 166th Ave NE and north of NE 88th St"
+     }
+    ],
+    "students": 103
+   },
+   {
+    "to": "Redmond ES",
+    "from": [
+     {
+      "school": "Dickinson ES",
+      "text": "area west of 188th Ave NE, between Redmond Fall City Road and NE 80th St"
+     }
+    ],
+    "students": 60
+   },
+   {
+    "to": "Ella Baker ES",
+    "from": [
+     {
+      "school": "Wilder ES",
+      "text": "area east of Avondale Road to NE Novelty Hill Road"
+     },
+     {
+      "school": "Dickinson ES",
+      "text": "area north of Union Hill Road, between 199th Ave NE and 228th Ave NE"
+     }
+    ],
+    "students": 137,
+    "partials": [
+     {
+      "from": [
+       "Dickinson ES"
+      ],
+      "students": 43
+     }
+    ]
+   },
+   {
+    "to": "Rosa Parks ES",
+    "from": [
+     {
+      "school": "Einstein ES",
+      "text": "area east of Avondale Road"
+     },
+     {
+      "school": "Dickinson ES",
+      "text": "area north of Union Hill Road east of 188th Ave NE"
+     },
+     {
+      "school": "Wilder ES",
+      "text": "area south of NE Novelty Hill Rd btwn. 208th Ct NE and NE 104th PL; area north of Novelty Hill Rd and south of NE 114th St"
+     }
+    ],
+    "students": 41,
+    "partials": [
+     {
+      "from": [
+       "Dickinson ES"
+      ],
+      "students": 1
+     }
+    ]
+   },
+   {
+    "to": "Alcott ES",
+    "from": [
+     {
+      "school": "Dickinson ES",
+      "text": "area south of NE Union Hill Road and east of 188th Ave NE"
+     }
+    ],
+    "students": 41
+   },
+   {
+    "to": "Blackwell ES",
+    "from": [
+     {
+      "school": "Alcott ES",
+      "text": "area south of Redmond Fall City Road and west of Sahalee Way NE"
+     },
+     {
+      "school": "McAuliffe ES",
+      "text": "area north and east of Sahalee Way NE and west of 225th Ave NE; area West of 228 Ave NE and south of NE 25th Way"
+     },
+     {
+      "school": "Mead ES",
+      "text": "area west of 228 Ave NE and north of NE 24th St; area west of 211th Pl NE and North of NE 16th St"
+     }
+    ],
+    "students": 63
+   },
+   {
+    "to": "McAuliffe/Smith ES",
+    "from": [
+     {
+      "school": "McAuliffe ES",
+      "text": "area east of 228th Ave SE"
+     },
+     {
+      "school": "Smith ES",
+      "text": "area east of 228th Ave SE"
+     }
+    ],
+    "students": 267
+   },
+   {
+    "to": "Mead ES",
+    "from": [
+     {
+      "school": "McAuliffe ES",
+      "text": "area west of 228th Ave NE"
+     },
+     {
+      "school": "Smith ES",
+      "text": "area west 228th Ave SE"
+     }
+    ],
+    "students": 148
+   },
+   {
+    "to": "Carson ES",
+    "from": [
+     {
+      "school": "McAuliffe ES",
+      "text": "area North of SE 8th between 234th Ave SE and 240th Way SE"
+     }
+    ],
+    "students": 49
+   }
+  ],
+  "B": [
+   {
+    "to": "Audubon ES",
+    "from": [
+     {
+      "school": "Redmond ES",
+      "text": "area east of 162nd Ave NE, south of NE 51st Place and west of West Lake Sammamish Parkway"
+     }
+    ],
+    "students": 11
+   },
+   {
+    "to": "Franklin ES",
+    "from": [
+     {
+      "school": "Rush ES",
+      "text": "area east of 148th Ave NE and north and east of Old Redmond Road"
+     }
+    ],
+    "students": 72
+   },
+   {
+    "to": "Rush ES",
+    "from": [
+     {
+      "school": "Audubon ES",
+      "text": "Avalon Apartments 15602 NE 40th St, Redmond"
+     },
+     {
+      "school": "Redmond ES",
+      "text": "area east of 158th Ave NE, south of NE 51st place and west of NE 162nd Ave NE"
+     }
+    ],
+    "students": 29,
+    "partials": [
+     {
+      "from": [
+       "Redmond ES"
+      ],
+      "students": 8
+     }
+    ]
+   },
+   {
+    "to": "Twain ES",
+    "from": [
+     {
+      "school": "Rose Hill ES",
+      "text": "area north of NE 90th St and east of 132nd Ave NE; on the Scenario B map the part east of Willows Rd NE stays at Rose Hill ES"
+     }
+    ],
+    "students": 41
+   },
+   {
+    "to": "Clara Barton ES",
+    "from": [
+     {
+      "school": "Einstein ES",
+      "text": "area west of Avondale and north of NE 116th; area south of NE 116th and west of 179th Ct NE"
+     },
+     {
+      "school": "Wilder ES",
+      "text": "area west of Avondale Road NE"
+     },
+     {
+      "school": "Mann ES",
+      "text": "area north of 104th St between 181st Ave NE and 172nd Ave NE"
+     },
+     {
+      "school": "Rockwell ES",
+      "text": "area north of NE 116th"
+     },
+     {
+      "school": "Rose Hill ES",
+      "text": "area north of NE 104th St. and west of 136th Ave NE"
+     },
+     {
+      "school": "Twain ES",
+      "text": "area east of 132nd Ave NE and north of 104th St, and area north of NE 113th and west of 128th Ave NE"
+     }
+    ],
+    "students": 206,
+    "partials": [
+     {
+      "from": [
+       "Rose Hill ES",
+       "Twain ES"
+      ],
+      "students": 71
+     }
+    ]
+   },
+   {
+    "to": "Bell ES",
+    "from": [
+     {
+      "school": "Frost ES",
+      "text": "area south of NE 132nd St and west of I-405"
+     }
+    ],
+    "students": 20
+   },
+   {
+    "to": "Juanita ES",
+    "from": [
+     {
+      "school": "Keller ES",
+      "text": "area south of NE 132nd St; area north of Juanita Woodinville Way"
+     }
+    ],
+    "students": 86
+   },
+   {
+    "to": "Frost ES",
+    "from": [
+     {
+      "school": "Keller ES",
+      "text": "area south of Juanita Woodinville Way and North of NE 132nd St"
+     }
+    ],
+    "students": 53
+   },
+   {
+    "to": "Muir ES",
+    "from": [
+     {
+      "school": "Frost ES",
+      "text": "area east of 124th Ave NE and north of 142nd Pl; area south of NE 124th St"
+     }
+    ],
+    "students": 48
+   },
+   {
+    "to": "Sandburg ES",
+    "from": [
+     {
+      "school": "Juanita ES",
+      "text": "area south of NE 124th St"
+     },
+     {
+      "school": "Bell ES",
+      "text": "area south of NE 124th St, east of 98th Ave NE and west of 104th Ave NE, north of NE 116th"
+     }
+    ],
+    "students": 76
+   },
+   {
+    "to": "Thoreau ES",
+    "from": [
+     {
+      "school": "Juanita ES",
+      "text": "area east of 90th Ave NE between NE 134th St and NE 139th St"
+     }
+    ],
+    "students": 15
+   },
+   {
+    "to": "Einstein ES",
+    "from": [
+     {
+      "school": "Clara Barton ES",
+      "text": "Barton island around Avondale Road"
+     }
+    ],
+    "students": 99
+   },
+   {
+    "to": "Redmond ES",
+    "from": [
+     {
+      "school": "Dickinson ES",
+      "text": "area west of 188th Ave NE, between Redmond Fall City Road and NE 80th street"
+     }
+    ],
+    "students": 60
+   },
+   {
+    "to": "Rockwell ES",
+    "from": [
+     {
+      "school": "Einstein ES",
+      "text": "area west of Avondale Road and north of NE 90th Pl"
+     },
+     {
+      "school": "Mann ES",
+      "text": "Area east of 166th Ave NE and south of 104th street; area north of 104th St, west of 172nd Ave NE"
+     },
+     {
+      "school": "Redmond ES",
+      "text": "area north of NE 88th St and east of Redmond Woodinville Road"
+     }
+    ],
+    "students": 176
+   },
+   {
+    "to": "Ella Baker ES",
+    "from": [
+     {
+      "school": "Wilder ES",
+      "text": "area east of Avondale Road to NE Novelty Hill Road"
+     },
+     {
+      "school": "Dickinson ES",
+      "text": "area north of Union Hill Road, between 199th Ave NE and 228th Ave NE"
+     }
+    ],
+    "students": 137,
+    "partials": [
+     {
+      "from": [
+       "Dickinson ES"
+      ],
+      "students": 43
+     }
+    ]
+   },
+   {
+    "to": "Rosa Parks ES",
+    "from": [
+     {
+      "school": "Einstein ES",
+      "text": "area east of Avondale Road"
+     },
+     {
+      "school": "Dickinson ES",
+      "text": "area north of Union Hill Road east of 188th Ave NE"
+     },
+     {
+      "school": "Wilder ES",
+      "text": "area south of NE Novelty Hill Rd btwn. 208th Ct NE and NE 104th PL; area north of Novelty Hill Rd and south of NE 114th St"
+     }
+    ],
+    "students": 41,
+    "partials": [
+     {
+      "from": [
+       "Dickinson ES"
+      ],
+      "students": 1
+     }
+    ]
+   },
+   {
+    "to": "Alcott ES",
+    "from": [
+     {
+      "school": "Dickinson ES",
+      "text": "area south of NE Union Hill Road and east of 188th Ave NE"
+     }
+    ],
+    "students": 41
+   },
+   {
+    "to": "Blackwell ES",
+    "from": [
+     {
+      "school": "McAuliffe ES",
+      "text": "area north and east of Sahalee Way NE and west of 225th Ave NE; area West of 228 Ave NE and south of NE 25th Way"
+     },
+     {
+      "school": "Mead ES",
+      "text": "area west of 228 Ave NE and north of NE 24th St; area west of 211 Pl NE and North of NE 16th St"
+     }
+    ],
+    "students": 44
+   },
+   {
+    "to": "Mead ES",
+    "from": [
+     {
+      "school": "McAuliffe ES",
+      "text": "area west of 228th Ave NE"
+     },
+     {
+      "school": "Smith ES",
+      "text": "area west 228th Ave SE"
+     }
+    ],
+    "students": 148
+   },
+   {
+    "to": "McAuliffe/Smith ES",
+    "from": [
+     {
+      "school": "McAuliffe ES",
+      "text": "area east of 228th Ave SE"
+     },
+     {
+      "school": "Smith ES",
+      "text": "area east of 228th Ave SE"
+     }
+    ],
+    "students": 317
+   }
+  ],
+  "C": [
+   {
+    "to": "Audubon ES",
+    "from": [
+     {
+      "school": "Redmond ES",
+      "text": "area east of 158th Ave NE, south of NE 51st Place and west of West Lake Sammamish Parkway"
+     }
+    ],
+    "students": 19
+   },
+   {
+    "to": "Franklin ES",
+    "from": [
+     {
+      "school": "Rush ES",
+      "text": "area between 148th Ave NE and 153rd Ave NE and north of Old Redmond Road"
+     }
+    ],
+    "students": 37
+   },
+   {
+    "to": "Kirk ES",
+    "from": [
+     {
+      "school": "Lakeview ES",
+      "text": "area west of I-405 and north of Kirkland Ave/Kirkland Way"
+     }
+    ],
+    "students": 27
+   },
+   {
+    "to": "Rose Hill ES",
+    "from": [
+     {
+      "school": "Franklin ES",
+      "text": "area north of Old Redmond Road, between 132nd Ave NE and 140th Ave NE; area NE 78th Ct"
+     },
+     {
+      "school": "Rush ES",
+      "text": "S. of Willows Rd and NE 152nd (the Knoll Apartments)"
+     }
+    ],
+    "students": 21
+   },
+   {
+    "to": "Rush ES",
+    "from": [
+     {
+      "school": "Audubon ES",
+      "text": "Avalon Apartments 15602 NE 40th St., Redmond"
+     }
+    ],
+    "students": 21
+   },
+   {
+    "to": "Twain ES",
+    "from": [
+     {
+      "school": "Rose Hill ES",
+      "text": "area north of NE 90th St and east of 132nd Ave NE"
+     }
+    ],
+    "students": 41
+   },
+   {
+    "to": "Clara Barton ES",
+    "from": [
+     {
+      "school": "Einstein ES",
+      "text": "area west of Avondale and north of NE 107th St"
+     },
+     {
+      "school": "Rockwell ES",
+      "text": "area north of NE 116th"
+     },
+     {
+      "school": "Rose Hill ES",
+      "text": "area north of NE 116th and west of 136th Ave NE, per the map and the Lake Washington area description; the Redmond area description says north of NE 104th St instead"
+     }
+    ],
+    "students": 146,
+    "partials": [
+     {
+      "from": [
+       "Rose Hill ES"
+      ],
+      "students": 14
+     }
+    ]
+   },
+   {
+    "to": "Frost ES",
+    "from": [
+     {
+      "school": "Bell ES",
+      "text": "area south of NE 126th St; area south of NE 132nd St and east of NE 108th St"
+     }
+    ],
+    "students": 42
+   },
+   {
+    "to": "Keller ES",
+    "from": [
+     {
+      "school": "Juanita ES",
+      "text": "area south of NE 136th St and north of NE 131st Way"
+     },
+     {
+      "school": "Frost ES",
+      "text": "area west of I-405 and north of 132nd Ave NE"
+     }
+    ],
+    "students": 68
+   },
+   {
+    "to": "Muir ES",
+    "from": [
+     {
+      "school": "Frost ES",
+      "text": "area east of 124th Ave NE and north of 142nd Pl; area south of NE 124th St"
+     }
+    ],
+    "students": 48
+   },
+   {
+    "to": "Sandburg ES",
+    "from": [
+     {
+      "school": "Thoreau ES",
+      "text": "area west of 90th Ave NE and south of NE 137 St"
+     },
+     {
+      "school": "Juanita ES",
+      "text": "area south of NE 131st Way"
+     }
+    ],
+    "students": 95
+   },
+   {
+    "to": "Thoreau ES",
+    "from": [
+     {
+      "school": "Juanita ES",
+      "text": "area north of 136th St"
+     }
+    ],
+    "students": 45
+   },
+   {
+    "to": "Wilder ES",
+    "from": [
+     {
+      "school": "Clara Barton ES",
+      "text": "area along Avondale Road"
+     },
+     {
+      "school": "Einstein ES",
+      "text": "area east of Avondale Road and north of Novelty Hill Road"
+     }
+    ],
+    "students": 135
+   },
+   {
+    "to": "Redmond ES",
+    "from": [
+     {
+      "school": "Einstein ES",
+      "text": "area west of Avondale Road and south of NE 88th Pl"
+     }
+    ],
+    "students": 33
+   },
+   {
+    "to": "Rockwell ES",
+    "from": [
+     {
+      "school": "Clara Barton ES",
+      "text": "area west of Woodinville Redmond Road"
+     },
+     {
+      "school": "Mann ES",
+      "text": "all of Mann boundary"
+     },
+     {
+      "school": "Redmond ES",
+      "text": "area north of NE 85th and west of 164th Ave NE"
+     }
+    ],
+    "students": 199
+   },
+   {
+    "to": "Ella Baker ES",
+    "from": [
+     {
+      "school": "Dickinson ES",
+      "text": "area north of Union Hill Road, between 199th Ave NE and 228th Ave NE; area south of NE Union Hill Rd east of 208th Ave NE"
+     },
+     {
+      "school": "Rosa Parks ES",
+      "text": "area south of NE Cedar Park Drive and south of NE 90th Way"
+     }
+    ],
+    "students": 92,
+    "partials": [
+     {
+      "from": [
+       "Dickinson ES"
+      ],
+      "students": 49
+     }
+    ]
+   },
+   {
+    "to": "Rosa Parks ES",
+    "from": [
+     {
+      "school": "Einstein ES",
+      "text": "area east of Avondale Road, area west of Avondale Road and north of NE 88th Pl"
+     },
+     {
+      "school": "Dickinson ES",
+      "text": "area north of Union Hill Road east of 188th Ave NE"
+     },
+     {
+      "school": "Wilder ES",
+      "text": "area south of NE Novelty Hill Road between 208th Ct NE and NE 104th PL, area north of Novelty Hill Road"
+     }
+    ],
+    "students": 78,
+    "partials": [
+     {
+      "from": [
+       "Dickinson ES"
+      ],
+      "students": 1
+     }
+    ]
+   },
+   {
+    "to": "Alcott ES",
+    "from": [
+     {
+      "school": "Blackwell ES",
+      "text": "area north of NE 39th St and East Lk Sammamish Pk; area west of Sahalee Way and north of NE 26th St"
+     },
+     {
+      "school": "McAuliffe ES",
+      "text": "area east of 228th Ave NE and north of NE 24th St"
+     },
+     {
+      "school": "Mead ES",
+      "text": "area west of 228 Ave NE and north of NE 24th St"
+     }
+    ],
+    "students": 184
+   },
+   {
+    "to": "Carson ES",
+    "from": [
+     {
+      "school": "McAuliffe ES",
+      "text": "area North of SE 8th between 234th Ave SE and 240th Way SE"
+     }
+    ],
+    "students": 49
+   },
+   {
+    "to": "Dickinson ES",
+    "from": [
+     {
+      "school": "Alcott ES",
+      "text": "Area north of Redmond Fall City Road and west and 196th Ave NE"
+     }
+    ],
+    "students": 147
+   },
+   {
+    "to": "Mead ES",
+    "from": [
+     {
+      "school": "Blackwell ES",
+      "text": "area south of NE 39th St and East Lk Sammamish Pkwy; area west of Sahalee Way NE and south of NE 26th St"
+     },
+     {
+      "school": "McAuliffe ES",
+      "text": "area west 228th Ave NE and south of NE 18th Pl"
+     },
+     {
+      "school": "Smith ES",
+      "text": "area West of 217th Ave NE between Inglewood Hill Road and North Main St"
+     }
+    ],
+    "students": 118
+   },
+   {
+    "to": "McAuliffe/Smith ES",
+    "from": [
+     {
+      "school": "Mead ES",
+      "text": "area south of Inglewood Hil Road between 224th Pl NE and SE 228th Ave"
+     },
+     {
+      "school": "McAuliffe ES",
+      "text": "area east of 228th Ave NE and south of NE 24th St"
+     },
+     {
+      "school": "Smith ES",
+      "text": "all of Smith Boundary"
+     }
+    ],
+    "students": 356
+   }
+  ]
+ }
+}
